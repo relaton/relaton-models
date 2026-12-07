@@ -14,4 +14,16 @@ class LocalizedStrings {
   +in: String[0..1]
   +at: String[0..1]
   +availableAt: String[0..1]
+  +labels: StringMap[0..1] {
+    definition {
+      Arbitrary label overrides (edition words, join punctuation, size
+      units) merged over the language pack verbatim.
+    }
+  }
+  +punct: StringMap[0..1] {
+    definition {
+      Typographic punctuation overrides (production order and separator,
+      period, comma), declared as in the language packs.
+    }
+  }
 }

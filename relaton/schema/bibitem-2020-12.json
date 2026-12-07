@@ -696,6 +696,18 @@
         "system": {
           "$ref": "#/$defs/CitationSystem"
         },
+        "shortFromReference": {
+          "type": "boolean"
+        },
+        "homeDocidType": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "defaultKind": {
+          "type": "string"
+        },
         "disambiguation": {
           "$ref": "#/$defs/DisambiguationRules"
         },
@@ -720,6 +732,30 @@
         },
         "name": {
           "type": "string"
+        },
+        "family": {
+          "type": "string"
+        },
+        "extends": {
+          "type": "string"
+        },
+        "requires": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "types": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "rules": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
         },
         "scheme": {
           "$ref": "#/$defs/CitationScheme"
@@ -749,6 +785,7 @@
     },
     "CitationSystem": {
       "enum": [
+        "designation",
         "implied",
         "name-date",
         "named-tag",
@@ -814,6 +851,13 @@
         "attribute"
       ]
     },
+    "IdentifierMode": {
+      "enum": [
+        "all",
+        "first"
+      ],
+      "title": "IdentifierMode"
+    },
     "LayoutRules": {
       "type": "object",
       "title": "LayoutRules",
@@ -863,6 +907,18 @@
         },
         "availableAt": {
           "type": "string"
+        },
+        "labels": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "punct": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
         }
       },
       "additionalProperties": false
@@ -877,8 +933,44 @@
         "initials": {
           "type": "boolean"
         },
+        "initialsSeparator": {
+          "type": "string"
+        },
+        "initialsPeriod": {
+          "type": "boolean"
+        },
+        "subsequentInitials": {
+          "type": "boolean"
+        },
         "givenNameFirst": {
           "type": "boolean"
+        },
+        "invertedAll": {
+          "type": "boolean"
+        },
+        "surnameUpcase": {
+          "type": "boolean"
+        },
+        "subsequentSurnameUpcase": {
+          "type": "boolean"
+        },
+        "completenameUpcase": {
+          "type": "boolean"
+        },
+        "orgUpcase": {
+          "type": "boolean"
+        },
+        "editorsMarked": {
+          "type": "boolean"
+        },
+        "loneEditorMarked": {
+          "type": "boolean"
+        },
+        "rolePlacement": {
+          "type": "string"
+        },
+        "listStyle": {
+          "type": "string"
         },
         "connective": {
           "type": "string"
@@ -888,6 +980,21 @@
         },
         "othersThreshold": {
           "type": "integer"
+        },
+        "etalCount": {
+          "type": "integer"
+        },
+        "etalDisplay": {
+          "type": "integer"
+        },
+        "inTextEtalCount": {
+          "type": "integer"
+        },
+        "inTextEtalDisplay": {
+          "type": "integer"
+        },
+        "creatorFallback": {
+          "type": "string"
         }
       },
       "additionalProperties": false
@@ -911,6 +1018,13 @@
         "attribute"
       ]
     },
+    "StringMap": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "StringMap"
+    },
     "TemplateMap": {
       "type": "object",
       "title": "TemplateMap",
@@ -924,6 +1038,9 @@
         "titleClose": {
           "type": "string"
         },
+        "identifierMode": {
+          "$ref": "#/$defs/IdentifierMode"
+        },
         "citation": {
           "type": "string"
         },
@@ -935,6 +1052,15 @@
         },
         "series": {
           "type": "string"
+        },
+        "uri": {
+          "type": "string"
+        },
+        "uriShort": {
+          "type": "string"
+        },
+        "creators": {
+          "type": "string"
         }
       },
       "additionalProperties": false,
@@ -945,12 +1071,25 @@
     },
     "TemplateType": {
       "enum": [
+        "archival",
+        "article",
+        "audiovisual",
+        "cartographic",
         "component_part",
         "continuing",
+        "dataset",
+        "graphic",
         "monograph",
+        "music",
         "online",
         "patent",
-        "report"
+        "program",
+        "report",
+        "serial_part",
+        "social",
+        "standard",
+        "unpublished",
+        "webdoc"
       ],
       "title": "TemplateType"
     },
@@ -966,12 +1105,47 @@
         },
         "template": {
           "type": "string"
+        },
+        "home": {
+          "type": "boolean"
+        },
+        "short": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "series": {
+          "type": "string"
+        },
+        "production": {
+          "type": "string"
+        },
+        "authorizer": {
+          "type": "string"
+        },
+        "componentpart": {
+          "type": "string"
+        },
+        "noPlace": {
+          "type": "boolean"
+        },
+        "fallbacks": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "creatorFallback": {
+          "type": "string"
+        },
+        "inherit": {
+          "type": "boolean"
         }
       },
       "additionalProperties": false,
       "required": [
-        "type",
-        "template"
+        "type"
       ]
     },
     "CsaBibliographicItem": {

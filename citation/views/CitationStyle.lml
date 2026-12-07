@@ -9,6 +9,7 @@ diagram CitationStyle {
   include ../models/NameFormRules.lml
   include ../models/LocalizedStrings.lml
   include ../models/TemplateMap.lml
+  include ../models/IdentifierMode.lml
   include ../models/TypeTemplate.lml
   include ../models/SortRule.lml
 
@@ -19,6 +20,10 @@ diagram CitationStyle {
   association {
     owner CitationStyle
     member TemplateMap
+  }
+  association {
+    owner TemplateMap
+    member IdentifierMode
   }
   association {
     owner CitationStyle

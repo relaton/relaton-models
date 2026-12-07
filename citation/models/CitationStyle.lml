@@ -6,6 +6,38 @@ class CitationStyle {
     engine contains no styles, no vocabularies, no localized strings.
   }
   +name: String
+  +family: String[0..1] {
+    definition {
+      The presentation family the pack belongs to (iso690 by default;
+      lncs, chicago, ieee-sa, apa, mla): the conventions its templates
+      address.
+    }
+  }
+  +extends: String[0..1] {
+    definition {
+      The named base pack or packs this instance deltas over,
+      whitespace-separated; resolved at load, a delta carrying only what
+      it changes.
+    }
+  }
+  +requires: String[0..*] {
+    definition {
+      Engine capabilities the pack addresses, e.g. extent_units; a
+      resolver lacking one fails loudly instead of mis-rendering.
+    }
+  }
+  +types: StringMap[0..1] {
+    definition {
+      Pack-declared taxonomy of wire type to ISO 690 resource kind,
+      consulted before the engine's kind table.
+    }
+  }
+  +rules: StringMap[0..1] {
+    definition {
+      Presentation-of-models selections of slot to named engine rule,
+      e.g. component_part: jis_component_part.
+    }
+  }
   +scheme: CitationScheme
   +templates: TemplateMap
   +perType: TypeTemplate[0..*]

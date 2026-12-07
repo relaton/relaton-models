@@ -1,0 +1,15 @@
+enum IdentifierMode {
+  definition {
+    Which docidentifiers of a record render in the reference list.
+  }
+  first {
+    definition {
+      Only the record's authoritative (first) identifier.
+    }
+  }
+  all {
+    definition {
+      Every identifier of the record.
+    }
+  }
+}

@@ -9,4 +9,10 @@ enum CitationSystem {
   named-tag
   running-notes
   implied
+  designation {
+    definition {
+      By the standard's designation, as the IEEE-SA bibliography cites:
+      the designation and its list number stand for the work.
+    }
+  }
 }

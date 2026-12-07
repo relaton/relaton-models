@@ -7,9 +7,75 @@ class NameFormRules {
       Render given names as initials.
     }
   }
+  +initialsSeparator: String[0..1] {
+    definition {
+      Separator between initials, e.g. " " for "J. K." and "" for "J.K.".
+    }
+  }
+  +initialsPeriod: Boolean[0..1] {
+    definition {
+      Initials carry their trailing periods ("Nixon, R. M.").
+    }
+  }
+  +subsequentInitials: Boolean[0..1] {
+    definition {
+      The first given name cites in full and the rest as initials.
+    }
+  }
   +givenNameFirst: Boolean[0..1] {
     definition {
       Given name precedes the surname.
+    }
+  }
+  +invertedAll: Boolean[0..1] {
+    definition {
+      Every personal name takes the inverted form (surname first), not
+      only the principal creator.
+    }
+  }
+  +surnameUpcase: Boolean[0..1] {
+    definition {
+      The inverted form's surname is upcased; small-cap styles keep the
+      declared case.
+    }
+  }
+  +subsequentSurnameUpcase: Boolean[0..1] {
+    definition {
+      The direct-order surname after the first creator is upcased.
+    }
+  }
+  +completenameUpcase: Boolean[0..1] {
+    definition {
+      A completename rendered undecomposed takes the inverted form's
+      upcasing.
+    }
+  }
+  +orgUpcase: Boolean[0..1] {
+    definition {
+      Organization names take the inverted form's casing; small-cap
+      styles keep the declared case.
+    }
+  }
+  +editorsMarked: Boolean[0..1] {
+    definition {
+      Editor lists carry the role marker, e.g. "(eds.)".
+    }
+  }
+  +loneEditorMarked: Boolean[0..1] {
+    definition {
+      A lone editor still carries the role marker, e.g. "(ed.)".
+    }
+  }
+  +rolePlacement: String[0..1] {
+    definition {
+      Where an all-editor list's role marker sits relative to the name's
+      terminating period: glue, or afterPeriod.
+    }
+  }
+  +listStyle: String[0..1] {
+    definition {
+      Creator list style: serial places the oxford comma at every gap,
+      including between two names.
     }
   }
   +connective: String[0..1] {
@@ -25,6 +91,35 @@ class NameFormRules {
   +othersThreshold: Integer[0..1] {
     definition {
       Number of names above which the others marker replaces the tail.
+    }
+  }
+  +etalCount: Integer[0..1] {
+    definition {
+      Number of creators at which the creator list truncates to the
+      etalDisplay names with the others marker (0 disables).
+    }
+  }
+  +etalDisplay: Integer[0..1] {
+    definition {
+      Number of names shown before the others marker when the creator
+      list truncates.
+    }
+  }
+  +inTextEtalCount: Integer[0..1] {
+    definition {
+      Number of creators at which the in-text cite truncates separately
+      from the creator list (0 disables).
+    }
+  }
+  +inTextEtalDisplay: Integer[0..1] {
+    definition {
+      Number of names the in-text cite shows before its others marker.
+    }
+  }
+  +creatorFallback: String[0..1] {
+    definition {
+      The creator slot's fallback when no personal creator exists:
+      publisher_name or publisher_abbrev.
     }
   }
 }

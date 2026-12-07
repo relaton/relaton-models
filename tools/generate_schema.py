@@ -13,7 +13,9 @@ ROOT = Path(__file__).resolve().parent.parent
 BUILTINS = {"String": {"type": "string"}, "Integer": {"type": "integer"},
             "Boolean": {"type": "boolean"}, "Float": {"type": "number"},
             "Text": {"type": "string"}, "Date": {"type": "string"},
-            "DateTime": {"type": "string"}}
+            "DateTime": {"type": "string"},
+            # free-keyed string maps (types, rules, fallbacks, labels, punct)
+            "StringMap": {"type": "object", "additionalProperties": {"type": "string"}}}
 
 def collect():
     types = {}
@@ -62,7 +64,7 @@ def build(types):
         if info["kind"] == "enum":
             defs[name] = {"enum": info["values"], "title": name}
         elif info["kind"] in ("data_type", "primitive"):
-            defs[name] = {"type": "string", "title": name}
+            defs[name] = dict(BUILTINS.get(name, {"type": "string"}), title=name)
         else:
             inherited = []
             seen_parent = info.get("parent")

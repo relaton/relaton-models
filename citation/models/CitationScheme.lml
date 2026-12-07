@@ -5,6 +5,24 @@ class CitationScheme {
     Creating a scheme is instantiating this model - never code.
   }
   +system: CitationSystem
+  +shortFromReference: Boolean[0..1] {
+    definition {
+      The in-text short form derives from the reference form, not from
+      the citation template.
+    }
+  }
+  +homeDocidType: String[0..*] {
+    definition {
+      Docidentifier types that make a record home, selecting the
+      home-flagged per-type variant of its kind.
+    }
+  }
+  +defaultKind: String[0..1] {
+    definition {
+      The kind taken by a record that neither the style's types nor the
+      engine's kind taxonomy can place.
+    }
+  }
   +disambiguation: DisambiguationRules[0..1]
   +nameForm: NameFormRules[0..1]
   +locale: LocalizedStrings[0..1]

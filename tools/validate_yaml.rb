@@ -97,14 +97,28 @@ end
 
 RESERVED = %w[class text].freeze
 
+# The root class of an instance that carries no `class` key. A rendering
+# engine's style packs are plain CitationStyle instances, as the JSON Schema
+# (where `class` is optional) reads them; the LML validator infers it.
+ROOT_CLASS = {
+  File.join(ROOT, "citation", "styles") => "CitationStyle",
+  File.join(ROOT, "citation", "indexes") => "BibliographicStyle"
+}.freeze
+
 @errors = []
 
-def check_node(node, where)
+def model_type?(type_str)
+  parsed_models.key?(type_str)
+end
+
+# `inferred` is the class a node takes from its position when it declares
+# none: the declared type of the attribute it is the value of.
+def check_node(node, where, inferred = nil)
   case node
   when Hash
     return if node.keys == ["text"]
 
-    klass = node["class"]
+    klass = node["class"] || inferred
     if klass.nil?
       @errors << "#{where}: node without class"
       return
@@ -115,6 +129,7 @@ def check_node(node, where)
 
     attrs = attributes_of(klass)
     attr_names = attrs.map(&:first)
+    attr_types = attrs.to_h
     enum_types = attrs.each_with_object({}) do |(n, t), h|
       h[n] = t if enum_values_of(t).any?
     end
@@ -126,13 +141,18 @@ def check_node(node, where)
         if enum_types[k] && v.is_a?(String) && !enum_values_of(enum_types[k]).include?(v)
           @errors << "#{where}: #{klass}.#{k} value '#{v}' not in enum #{enum_types[k]} (#{enum_values_of(enum_types[k]).first(12).join(', ')}...)"
         end
-        check_node(v, "#{where}.#{k}") if v.is_a?(Hash) || v.is_a?(Array)
+        # Only a value typed as a model class is a node; a builtin or a data
+        # type (String, Boolean, the free-keyed StringMap) is a leaf whatever
+        # its YAML shape
+        if model_type?(attr_types[k]) && (v.is_a?(Hash) || v.is_a?(Array))
+          check_node(v, "#{where}.#{k}", attr_types[k])
+        end
       else
         @errors << "#{where}: '#{k}' is not an attribute of #{klass} (has: #{(attr_names + RESERVED).uniq.join(', ')})"
       end
     end
   when Array
-    node.each_with_index { |child, i| check_node(child, "#{where}[#{i}]") }
+    node.each_with_index { |child, i| check_node(child, "#{where}[#{i}]", inferred) }
   end
 end
 
@@ -149,7 +169,8 @@ files.sort.each do |path|
   @errors.clear
   data = YAML.safe_load_file(path, permitted_classes: [], aliases: false)
   data = data.values.first while data.is_a?(Hash) && data.keys.size == 1 && data.values.first.is_a?(Hash) && !data.key?("class")
-  check_node(data, File.basename(path))
+  root_class = ROOT_CLASS.find { |dir, _| path.start_with?("#{dir}/") }&.last
+  check_node(data, File.basename(path), root_class)
   if @errors.empty?
     puts "fixtures:yaml OK #{File.basename(path)}"
   else

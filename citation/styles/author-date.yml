@@ -1,0 +1,87 @@
+# ISO 690:2021 name-and-date citation style, an instance of the
+# relaton-models CitationStyle model. Templates place the clause 7 data
+# elements ({{creator}}, {{title}}, ...) in each resource kind's clause 8
+# order; an absent element takes its trailing punctuation with it. A new
+# style is a YAML instance — the engine holds no styles.
+name: "ISO 690 (name and date)"
+scheme:
+  system: name-date
+  nameForm:
+    initials: false
+    givenNameFirst: false
+    # ISO 690 marks an editor list's role ("(éd.)") also when the list
+    # holds a single editor; flavors opt out per their own style
+    loneEditorMarked: true
+templates:
+  titleOpen: "_"
+  titleClose: "_"
+  citation: "{{surname}}, {{date}}{{disambiguator}}"
+  reference: "{{creator}}. {{title}}{{medium}}. {{edition}}. {{contributor}}. {{series}}. {{production}}, {{date}}. {{rights}}. {{updated}}. {{identifier}}. {{location}}. {{relation}}. {{access}}."
+  name: "{{surname}}, {{givenNames}}"
+perType:
+  # 8.2 monographs
+  - type: monograph
+    template: "{{creator}}. {{title}}{{medium}}. {{edition}}. {{contributor}}. {{series}}. {{production}}, {{date}}. {{rights}}. {{updated}}. {{identifier}}. {{location}}. {{relation}}. {{access}}."
+  # 8.11.1 standards: the designation leads the title
+  - type: standard
+    template: "{{creator}}. {{title}}{{medium}}. {{status}}. {{edition}}. {{contributor}}. {{production}}, {{date}}. {{series}}. {{rights}}. {{extent}}. {{identifier}}. {{location}}. {{relation}}. {{access}}."
+  # 8.11 reports: the series follows the date, as the standard's own
+  # examples cite it; the numeration and the pages cited follow (7.9)
+  - type: report
+    template: "{{creator}}. {{title}}{{medium}}. {{edition}}. {{production}}, {{date}}. {{series}}. {{rights}}. {{extent}}. {{identifier}}. {{location}}. {{relation}}. {{access}}."
+  # 8.10 patents
+  - type: patent
+    template: "{{creator}}. {{title}}. {{contributor}}. {{identifier}}. {{date}}. {{location}}. {{relation}}. {{access}}."
+  # 8.4 an entire serial or an entire issue
+  - type: continuing
+    template: "{{title}}{{medium}}. {{edition}}. {{production}}, {{date}}. {{extent}}. {{rights}}. {{identifier}}. {{location}}. {{relation}}. {{access}}."
+  # 8.4 a component part within a serial
+  - type: serial_part
+    template: "{{creator}}. {{title}}. {{componentPart}}. {{medium}}. {{edition}}. {{production}}, {{date}}. {{extent}}. {{rights}}. {{identifier}}. {{location}}. {{relation}}. {{access}}."
+  # 8.3 a component part of a monograph
+  - type: component_part
+    template: "{{creator}}. {{title}}. {{componentPart}}. {{medium}}. {{edition}}. {{contributor}}. {{series}}. {{production}}, {{date}}. {{rights}}. {{extent}}. {{updated}}. {{identifier}}. {{location}}. {{relation}}. {{access}}."
+  # 8.14 web sites and their component parts
+  - type: webdoc
+    template: "{{creator}}. {{title}}. {{componentPart}}. {{edition}}. {{contributor}}. {{production}}, {{date}}. {{rights}}. {{updated}}. {{identifier}}. {{location}}. {{relation}}. {{access}}."
+  - type: online
+    template: "{{creator}}. {{title}}. {{date}}. {{identifier}}. {{location}}. {{access}}."
+  # 8.5 computer programs: the version, then the file size after the location
+  - type: program
+    inherit: true
+    template: "{{creator}}. {{title}}. {{edition}}. {{contributor}}. {{production}}, {{date}}. {{rights}}. {{updated}}. {{identifier}}. {{location}}. {{size}}. {{access}}. {{relation}}."
+    creatorFallback: publisher_name
+  # 8.6 cartographic materials
+  - type: cartographic
+    inherit: true
+    template: "{{creator}}. {{title}}. {{series}}. {{edition}}. {{contributor}}. {{production}}, {{date}}. {{size}}. {{rights}}. {{updated}}. {{identifier}}. {{location}}. {{access}}. {{relation}}."
+    creatorFallback: publisher_name
+  # 8.7 audiovisual, 8.9 music
+  - type: audiovisual
+    inherit: true
+    template: "{{creator}}. {{title}}{{medium}}. {{edition}}. {{contributor}}. {{series}}. {{production}}, {{date}}. {{rights}}. {{updated}}. {{identifier}}. {{location}}. {{relation}}. {{access}}."
+  - type: music
+    inherit: true
+    template: "{{creator}}. {{title}}{{medium}}. {{edition}}. {{contributor}}. {{series}}. {{production}}, {{date}}. {{rights}}. {{updated}}. {{identifier}}. {{location}}. {{relation}}. {{access}}."
+  # 8.8 art and graphic material: the medium and size follow the title
+  - type: graphic
+    inherit: true
+    template: "{{creator}}. {{title}}{{medium}}. {{size}}. {{edition}}. {{contributor}}. {{series}}. {{production}}, {{date}}. {{rights}}. {{updated}}. {{identifier}}. {{location}}. {{relation}}. {{access}}."
+  # 8.12 unpublished and archival materials
+  - type: archival
+    inherit: true
+    template: "{{creator}}. {{title}}{{medium}}. {{production}}, {{date}}. {{identifier}}. {{location}}. {{relation}}."
+    creatorFallback: publisher_name
+  # 8.13 datasets: the host archive before the date, the file size last
+  - type: dataset
+    inherit: true
+    template: "{{creator}}. {{title}}. {{edition}}. {{medium}}. {{componentPart}}. {{date}}. {{rights}}. {{identifier}}. {{relation}}. {{location}}. {{size}}."
+    creatorFallback: publisher_name
+  # 8.15 social media posts: the service after the message, then the medium
+  - type: social
+    inherit: true
+    template: "{{creator}}. {{title}}. {{componentPart}}. {{medium}}. {{date}}. {{contributor}}. {{identifier}}. {{location}}. {{relation}}. {{access}}."
+  # 8.16 unpublished works: the resource type, the host archive
+  - type: unpublished
+    inherit: true
+    template: "{{creator}}. {{title}}{{medium}}. {{contributor}}. {{date}}. {{componentPart}}. {{identifier}}. {{location}}. {{access}}. {{relation}}."

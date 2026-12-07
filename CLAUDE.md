@@ -68,6 +68,8 @@ bundle exec rake site               # build atlas into _site/
 
 The `citation/` module defines how citations, styles, indexes, and bibliographic styles are expressed as DATA over the Relaton models. `citation/styles/iso-690.yml` is the first style instance, validated against the generated schema. A new style = a YAML instance, never code.
 
+`citation/styles/` also carries the relaton-render engine's packs (`author-date`, `apa`, `chicago`, `ieee-sa`, `jis-en`, `jis-ja`, `lncs`, `mla`) byte for byte. Both `fixtures:schema` and `fixtures:yaml` validate the whole directory, so the engine packs are the fixtures: a key or value an engine pack carries and the models lack fails the build. Extend the model from the engine's evidence; never edit a pack to pass. `family`/`extends` (ISO 690 base + profile overlay) are documented in README "Citation styles as data".
+
 ## Instance fixtures
 
 `examples/` carries: `bibitem.xml` + `bibitem.yaml` (twin fixtures of the same BibliographicItem), `relaton-bibitem.xml` (real IETF instance), `csl-example.yml` (CSL import test). XML validates against RNC; YAML validates against LML and JSON Schema; CSL validates against the mapping.

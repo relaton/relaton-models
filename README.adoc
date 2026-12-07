@@ -66,6 +66,85 @@ This repository is the machine model for ISO 690, organized as:
 See https://relaton.github.io/relaton-models/[the model catalog] for browsable
 diagrams, per-module detail pages, and a machine-readable inventory.
 
+== Citation styles as data
+
+A citation style is an instance of the `CitationStyle` model
+(`citation/models/CitationStyle.lml`), written as a YAML document. The
+rendering engines hold no styles, no vocabularies and no localized strings;
+the Ruby engine (`Relaton::Render::Iso690` in relaton-render) and the
+TypeScript engine (`relaton-ts` `src/citation`) both evaluate the same
+instance data. The declarative language the instances are written in is
+defined by the relaton-render document `docs/citation-style.md`, and the
+models in `citation/models/` are that language's data model.
+
+=== The canonical pack set
+
+`citation/styles/` carries the style packs: the eight packs of the
+relaton-render engine (`author-date.yml`, `apa.yml`, `chicago.yml`,
+`ieee-sa.yml`, `jis-en.yml`, `jis-ja.yml`, `lncs.yml`, `mla.yml`), copied
+byte for byte from `lib/relaton/render/iso690/styles/` at relaton/relaton
+commit `3e85737` (2026-12-07), and this repository's own name-and-date
+instance `iso-690.yml`.
+
+Both fixture gates read the whole directory. `rake fixtures:schema`
+validates every pack against the generated JSON Schema
+(`relaton/schema/bibitem-2020-12.json`, definition `CitationStyle`), and
+`rake fixtures:yaml` validates every pack against the LML models. The
+engine packs are therefore the fixtures of the models: a key or a value that
+an engine pack carries and the models do not declare fails the build, and a
+pack is never edited to pass the gate.
+
+=== `family`
+
+`family` names the presentation family a pack belongs to. The value is
+`iso690` unless a pack declares another family, and the packs shipped today
+declare `apa`, `chicago`, `ieee-sa`, `lncs` or `mla`. The attribute states
+the presentation convention a pack's templates address. The relaton-render
+engine declares the attribute with its default and does not key any
+rendering decision on it.
+
+=== `extends`: the ISO 690 base and the profile overlay
+
+`author-date.yml` is the ISO 690:2021 name-and-date base pack. Every other
+pack is a profile over that base, and the overlay is carried by two
+mechanisms.
+
+The first mechanism is implicit and applies to every pack other than the
+base. The base marks with `inherit: true` each resource kind that every pack
+renders whether or not it declares a template for it (computer programs,
+cartographic materials, datasets, unpublished works and the other clause 8
+kinds). At load, the engine brings those entries into a pack that names no
+template of its own for the kind, so a profile renders the base's form for
+the kinds it does not specialise.
+
+The second mechanism is explicit. A pack declares `extends` with the name
+of the base pack or packs it deltas over, separated by whitespace when there
+are several, and carries only what it changes. The engine resolves the chain
+at load time with the following merge semantics:
+
+* `perType` entries merge per `(type, home)` key; a delta's entry for a key
+  replaces the base's entry for that key and keeps the base's other entries.
+* `types` and `rules` merge per key, and the delta's value wins.
+* Name-form knobs inherit from the base where the delta leaves the model
+  default, and the delta's declared value wins where it departs from it.
+* Locale connectives inherit where the delta leaves them unset; `labels` and
+  `punct` merge per key with the delta's value winning.
+* Templates inherit where the delta leaves the model default.
+* `sortKey` and `requires` are unioned.
+* Scalars replace, and a circular `extends` chain is rejected.
+
+The JIS packs (`jis-en.yml`, `jis-ja.yml`) are the worked example of the
+first mechanism. Each declares `types` with `standard: report`, so that a
+standard keeps the report form instead of the designation-led standard form,
+selects the `jis_*` named rules under `rules`, and declares the templates,
+name-form flags and localized strings of its language. Neither pack declares
+`extends`; the kinds the base marks as every pack's are inherited from the
+base, and everything else stands as the pack declares it.
+
+The models accept `extends` as an optional string and do not resolve it;
+resolution belongs to the engines, and this repository validates a pack's
+own declaration.
+
 == Bibliography UML Models
 
 === Bibliographic Item
