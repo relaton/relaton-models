@@ -1,0 +1,9 @@
+data_type StringMap {
+  definition {
+    A free-keyed map of string values: the wire-type taxonomy (types),
+    the named-rule selections (rules), the per-slot fallback literals and
+    the label and punctuation overlays of a style, whose keys belong to
+    the declaring style, the engine's rule registry or the language pack
+    rather than to this model.
+  }
+}

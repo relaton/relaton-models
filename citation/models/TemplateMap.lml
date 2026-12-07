@@ -9,8 +9,28 @@ class TemplateMap {
   }
   +titleOpen: String[0..1]
   +titleClose: String[0..1]
+  +identifierMode: IdentifierMode[0..1] {
+    definition {
+      Which docidentifier renders: the first or all.
+    }
+  }
   +citation: String
   +reference: String
   +name: String[0..1]
   +series: String[0..1]
+  +uri: String[0..1] {
+    definition {
+      The URI form, e.g. a link wrapper around the location.
+    }
+  }
+  +uriShort: String[0..1] {
+    definition {
+      The URI form inside a short cite.
+    }
+  }
+  +creators: String[0..1] {
+    definition {
+      The join form of the multi-creator list.
+    }
+  }
 }

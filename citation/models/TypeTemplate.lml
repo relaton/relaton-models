@@ -5,5 +5,75 @@ class TypeTemplate {
     never by enumerating wire type synonyms.
   }
   +type: TemplateType
-  +template: String
+  +template: String[0..1] {
+    definition {
+      The kind's reference form, overriding templates.reference; absent,
+      the general reference template renders.
+    }
+  }
+  +home: Boolean[0..1] {
+    definition {
+      The variant applies to records carrying one of the scheme's home
+      docidentifier types; it splits the variants of one kind.
+    }
+  }
+  +short: String[0..1] {
+    definition {
+      The short (container) form of the kind; absent, the reference
+      template renders in short mode.
+    }
+  }
+  +title: String[0..1] {
+    definition {
+      The kind's title form, carrying the whole emphasis including any
+      inline markup.
+    }
+  }
+  +series: String[0..1] {
+    definition {
+      The kind's form of the series slot, e.g. the serial title with its
+      run number.
+    }
+  }
+  +production: String[0..1] {
+    definition {
+      The kind's form of the production slot: a wrapper over the
+      element's own render carrying its separator, e.g. ", {{production}}".
+    }
+  }
+  +authorizer: String[0..1] {
+    definition {
+      The kind's form of the authorizer slot, a wrapper carrying its
+      separator.
+    }
+  }
+  +componentpart: String[0..1] {
+    definition {
+      The kind's form of the component part (host container) slot;
+      declared by the mla pack, which italicises the container.
+    }
+  }
+  +noPlace: Boolean[0..1] {
+    definition {
+      Render the no-place label when the publisher has no place.
+    }
+  }
+  +fallbacks: StringMap[0..1] {
+    definition {
+      Slot to literal replacement text for a record lacking that slot,
+      e.g. date: "n.d".
+    }
+  }
+  +creatorFallback: String[0..1] {
+    definition {
+      The creator a kind takes when the record names none:
+      publisher_name or publisher_abbrev.
+    }
+  }
+  +inherit: Boolean[0..1] {
+    definition {
+      A kind every pack renders whether or not it declares it: the base
+      style's entry comes to a pack naming no template for it.
+    }
+  }
 }
