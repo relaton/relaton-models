@@ -231,6 +231,16 @@ task :"fixtures:schema" do
   sh "python3", "tools/validate_schema.py"
 end
 
+desc "Fail when citation/styles drift from the engine's executable ports"
+task :"styles:check" do
+  require "net/http"
+  require "uri"
+  require_relative "tools/pack_drift"
+  drifted = PackDrift.drifted
+  abort "styles: drifted from the engine: #{drifted.join(', ')}" unless drifted.empty?
+  puts "styles: OK (#{PackDrift::MAPPING.size} packs byte-identical to the engine)"
+end
+
 desc "Validate mapping/csl.yaml against the generated schema (needs python3 + pyyaml)"
 task :csl do
   sh "python3", "tools/validate_csl.py"
