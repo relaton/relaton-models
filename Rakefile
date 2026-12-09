@@ -152,7 +152,7 @@ task :site do
   RelatonSite.build!
 end
 
-BUILTIN_TYPES = %w[Integer Boolean Float Text String Date DateTime].freeze
+BUILTIN_TYPES = %w[Integer Boolean Float Text String Date DateTime StringListMap].freeze
 
 def lml_modules
   Dir["*/models"].map { |d| File.dirname(d) }.reject { |m| m == "basicdoc" }.sort + ["basicdoc"]

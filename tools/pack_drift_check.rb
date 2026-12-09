@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-require "bundler/setup"
 require_relative "pack_drift"
 
 drifted = PackDrift.drifted
