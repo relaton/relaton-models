@@ -1,6 +1,11 @@
 # The metanorma-jis CitationStyle instance, Japanese forms
 # (relaton-render 3.0.0.pre Iso690 engine): the ISO 690 order with the
-# Latin punctuation of the en language pack.
+# Japanese punctuation of the ja language pack, which is JIS Z 8301:2019's
+# (the 読点 ，U+FF0C, the 句点 。U+3002, the range ～U+FF5E). A template
+# carries its own punctuation, and every character it carries is the
+# profile's byte: no ASCII space stands beside a fullwidth separator. A
+# separator the engine joins with (a name list's, a locality group's)
+# comes from the pack, never from the rules.
 name: "ISO 690 (metanorma-jis flavour, ja)"
 # A standard keeps this style's report form; the
 # designation-led standard kind is the ISO 690:2021 packs'
@@ -20,11 +25,16 @@ scheme:
     completenameUpcase: false
     orgUpcase: false
     editorsMarked: false
+    cjkNameJoin: "　"
   locale:
     labels:
       "and": ""
       oxford_comma: ""
       series_no: ""
+    punct:
+      # The entry-final period of a reference in this style is the 句点,
+      # as its templates end their sentences with it
+      biblio-terminator: "。"
 rules:
   component_part: jis_component_part
   series: jis_series
@@ -35,44 +45,44 @@ templates:
   identifierMode: first
   citation: "{{surname}} {{date}}"
   uri: "<span class='biburl'><fmt-link target='{{uri}}'>{{uri}}</fmt-link></span>"
-  reference: "{{creator}}{{role}}。 {{title}}。 {{edition}}。（{{series}}）。 {{production}}。 {{date}}。 {{size}}"
+  reference: "{{creator}}{{role}}。{{title}}。{{edition}}。（{{series}}）。{{production}}。{{date}}。{{size}}"
   name: "{{surname}} {{givenNames}}"
 perType:
   - type: report
     home: true
-    short: "<span class='stddocTitle'>{{title}}</span>、 {{extent}}"
+    short: "<span class='stddocTitle'>{{title}}</span>，{{extent}}"
     template: "{{title}}"
     title: "<span class='stddocTitle'>{{title}}</span>"
   - type: report
     fallbacks:
       date: "日付なし"
-    template: "{{creator}}。 {{title}}{{edition}}{{authorizer}}{{production}}。 {{location}}"
-    authorizer: "。 {{authorizer}}"
-    production: "、{{production}}"
-    short: "{{creator}}。 <span class='stddocTitle'>{{title}}</span>。 {{edition}}。 {{production}}"
+    template: "{{creator}}。{{title}}{{edition}}{{authorizer}}{{production}}。{{location}}"
+    authorizer: "。{{authorizer}}"
+    production: "，{{production}}"
+    short: "{{creator}}。<span class='stddocTitle'>{{title}}</span>。{{edition}}。{{production}}"
     title: "<span class='stddocTitle'>{{title}}</span>"
   - type: monograph
     noPlace: true
     fallbacks:
       date: "日付なし"
-    template: "{{creator}}{{role}} {{title}}。 {{edition}}。（{{series}}）。 {{production}}。 {{date}}。 {{size}}。 {{location}}"
+    template: "{{creator}}{{role}}{{title}}。{{edition}}。（{{series}}）。{{production}}。{{date}}。{{size}}。{{location}}"
     title: "_{{title}}_"
   - type: continuing
-    template: "{{title}}。 {{date}}"
+    template: "{{title}}。{{date}}"
   - type: online
     fallbacks:
       date: "日付なし"
-    template: "{{creator}}。 {{title}}。 {{production}}。 {{date}}。 {{location}}"
+    template: "{{creator}}。{{title}}。{{production}}。{{date}}。{{location}}"
   - type: webdoc
     fallbacks:
       date: "日付なし"
-    template: "{{creator}}。 {{title}}。 {{production}}。 {{date}}。 {{location}}"
+    template: "{{creator}}。{{title}}。{{production}}。{{date}}。{{location}}"
   - type: component_part
     noPlace: true
-    template: "{{creator}}{{role}}。 {{title}}。 {{componentpart}}。 {{edition}}。（{{series}}）。 {{production}}。 {{date}}。 {{extent}}。 {{location}}"
+    template: "{{creator}}{{role}}。{{title}}。{{componentpart}}。{{edition}}。（{{series}}）。{{production}}。{{date}}。{{extent}}。{{location}}"
   - type: serial_part
-    template: "{{creator}}{{role}}。 {{title}}。 {{series}}。 {{date}}、{{extent}}。 {{location}}"
-    series: "{{seriestitle}} （{{seriesrun}}）"
+    template: "{{creator}}{{role}}。{{title}}。{{series}}。{{date}}，{{extent}}。{{location}}"
+    series: "{{seriestitle}}（{{seriesrun}}）"
   - type: article
-    template: "{{creator}}{{role}}。 {{title}}。 {{series}}。 {{date}}、{{extent}}"
-    series: "{{seriestitle}} （{{seriesrun}}）"
+    template: "{{creator}}{{role}}。{{title}}。{{series}}。{{date}}，{{extent}}"
+    series: "{{seriestitle}}（{{seriesrun}}）"

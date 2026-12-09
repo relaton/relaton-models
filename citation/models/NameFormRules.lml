@@ -61,6 +61,16 @@ class NameFormRules {
       Editor lists carry the role marker, e.g. "(eds.)".
     }
   }
+  +cjkNameJoin: String[0..1] {
+    definition {
+      What joins a CJK-script name's surname and given name: the Japanese
+      convention is the fullwidth space (山田　太郎), the Chinese and
+      Korean conventions join with nothing (袁训来, 김철수). A CJK-script
+      name never takes initials; Latin names keep this style's Latin form.
+      The form follows the style, not the name's origin: a Chinese name in
+      a Japanese citation takes the Japanese join.
+    }
+  }
   +loneEditorMarked: Boolean[0..1] {
     definition {
       A lone editor still carries the role marker, e.g. "(ed.)".
