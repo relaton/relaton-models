@@ -1,0 +1,27 @@
+name: Drift gates
+
+on:
+  pull_request:
+  schedule:
+    - cron: "41 6 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  packs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+      - name: The canonical packs byte-match the engine's ports
+        run: ruby tools/pack_drift_check.rb
+      - name: The committed schema matches the generator
+        run: |
+          python3 tools/generate_schema.py
+          git diff --exit-code -- relaton/schema citation
+      - name: The RNC vocabularies match the LML enums
+        run: |
+          python3 tools/generate_rnc.py --check

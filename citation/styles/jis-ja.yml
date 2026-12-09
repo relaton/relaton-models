@@ -35,6 +35,9 @@ scheme:
       # The entry-final period of a reference in this style is the 句点,
       # as its templates end their sentences with it
       biblio-terminator: "。"
+      # The pairs nest in the JIS order: a group inside another group
+      # renders the next pair (（） at the first level, ［］ inside it)
+      nesting: ["open-paren", "open-square", "open-tortoise"]
 rules:
   component_part: jis_component_part
   series: jis_series
