@@ -20,7 +20,7 @@ class LocalizedStrings {
       units) merged over the language pack verbatim.
     }
   }
-  +punct: StringMap[0..1] {
+  +punct: StringListMap[0..1] {
     definition {
       Typographic punctuation overrides (production order and separator,
       period, comma), declared as in the language packs.

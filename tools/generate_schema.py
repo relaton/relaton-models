@@ -15,7 +15,11 @@ BUILTINS = {"String": {"type": "string"}, "Integer": {"type": "integer"},
             "Text": {"type": "string"}, "Date": {"type": "string"},
             "DateTime": {"type": "string"},
             # free-keyed string maps (types, rules, fallbacks, labels, punct)
-            "StringMap": {"type": "object", "additionalProperties": {"type": "string"}}}
+            "StringMap": {"type": "object", "additionalProperties": {"type": "string"}},
+            # free-keyed maps whose values may be a string or a list of
+            # strings (the punct nesting order is a list)
+            "StringListMap": {"type": "object", "additionalProperties": {
+                "oneOf": [{"type": "string"}, {"type": "array", "items": {"type": "string"}}]}}}
 
 def collect():
     types = {}
