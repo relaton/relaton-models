@@ -963,6 +963,9 @@
         "editorsMarked": {
           "type": "boolean"
         },
+        "cjkNameJoin": {
+          "type": "string"
+        },
         "loneEditorMarked": {
           "type": "boolean"
         },
