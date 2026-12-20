@@ -221,9 +221,10 @@ task :"fixtures:yaml" do
   sh "bundle", "exec", "ruby", "tools/validate_yaml.rb"
 end
 
-desc "Generate the JSON Schema from the LML models"
+desc "Generate the JSON Schema, the RDF ontology and the JSON-LD context from the LML models"
 task :schema do
   sh "python3", "tools/generate_schema.py"
+  sh "python3", "tools/generate_rdf.py"
 end
 
 desc "Validate examples/*.yaml against the generated JSON Schema (needs python3 + jsonschema + pyyaml)"
