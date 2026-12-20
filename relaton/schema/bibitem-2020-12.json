@@ -745,6 +745,9 @@
             "type": "string"
           }
         },
+        "language_version": {
+          "type": "string"
+        },
         "types": {
           "type": "object",
           "additionalProperties": {

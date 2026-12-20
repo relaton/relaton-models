@@ -4,6 +4,7 @@
 # quotation marks, book titles are set in italics, and production runs
 # "Place: Publisher".
 name: "Chicago Manual of Style (bibliography)"
+language_version: "1.0"
 # A standard keeps this style's report form; the
 # designation-led standard kind is the ISO 690:2021 packs'
 types:

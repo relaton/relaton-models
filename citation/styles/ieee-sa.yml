@@ -4,6 +4,7 @@
 # Chicago-derived forms, with only the first author name inverting and
 # the in-text citation carrying the designation and the [B#] number.
 name: "IEEE-SA standards bibliography"
+language_version: "1.0"
 # A standard keeps this style's report form; the
 # designation-led standard kind is the ISO 690:2021 packs'
 types:

@@ -7,6 +7,7 @@
 # separator the engine joins with (a name list's, a locality group's)
 # comes from the pack, never from the rules.
 name: "ISO 690 (metanorma-jis flavour, ja)"
+language_version: "1.0"
 # A standard keeps this style's report form; the
 # designation-led standard kind is the ISO 690:2021 packs'
 types:

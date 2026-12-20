@@ -4,6 +4,7 @@
 # (sentence case is the author's), and only book titles and journal
 # names carry italics. The reference list joins with a comma and ampersand.
 name: "APA (7th edition) references"
+language_version: "1.0"
 # A standard keeps this style's report form; the
 # designation-led standard kind is the ISO 690:2021 packs'
 types:

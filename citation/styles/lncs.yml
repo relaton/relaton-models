@@ -6,6 +6,7 @@
 # standard with no personal authors leads with the publisher's
 # abbreviation.
 name: "Springer LNCS"
+language_version: "1.0"
 # A standard keeps this style's report form; the
 # designation-led standard kind is the ISO 690:2021 packs'
 types:

@@ -4,6 +4,7 @@
 # order; an absent element takes its trailing punctuation with it. A new
 # style is a YAML instance — the engine holds no styles.
 name: "ISO 690 (name and date)"
+language_version: "1.0"
 scheme:
   system: name-date
   nameForm:

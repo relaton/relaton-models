@@ -5,6 +5,7 @@
 # closes the entry before the extent. The in-text citation carries the
 # author alone - MLA has no date in the parenthesis.
 name: "MLA (9th edition) Works Cited"
+language_version: "1.0"
 # A standard keeps this style's report form; the
 # designation-led standard kind is the ISO 690:2021 packs'
 types:
