@@ -26,6 +26,14 @@ class CitationStyle {
       resolver lacking one fails loudly instead of mis-rendering.
     }
   }
+  +language_version: String[0..1] {
+    definition {
+      The version of the citation-style language the instance is written
+      against (docs/citation-style.md, the Versioning section); absent on
+      the pre-versioning generation, and an engine rejects an instance
+      naming a version it does not speak.
+    }
+  }
   +types: StringMap[0..1] {
     definition {
       Pack-declared taxonomy of wire type to ISO 690 resource kind,

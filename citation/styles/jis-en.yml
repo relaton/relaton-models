@@ -2,6 +2,7 @@
 # (relaton-render 3.0.0.pre Iso690 engine): the ISO 690 order with the
 # Latin punctuation of the en language pack.
 name: "ISO 690 (metanorma-jis flavour, en)"
+language_version: "1.0"
 # A standard keeps this style's report form; the
 # designation-led standard kind is the ISO 690:2021 packs'
 types:
