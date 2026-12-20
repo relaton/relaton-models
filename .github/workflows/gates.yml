@@ -23,6 +23,7 @@ jobs:
       - name: The committed schema matches the generator
         run: |
           python3 tools/generate_schema.py
+          python3 tools/generate_rdf.py
           git diff --exit-code -- relaton/schema citation
       - name: The RNC vocabularies match the LML enums
         run: |
