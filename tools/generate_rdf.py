@@ -151,7 +151,6 @@ def generate(types):
             "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
             "owl": "http://www.w3.org/2002/07/owl#",
             "class": "@type",
-            "id": "@id",
         }
     }
     ctx = json.dumps(context, indent=2, ensure_ascii=False) + "\n"
