@@ -2961,6 +2961,11 @@
     rdfs:domain <https://relaton.org/ontology#ItuDocumentId> ;
     rdfs:range xsd:string .
 
+<https://relaton.org/ontology#annexid> a owl:DatatypeProperty ;
+    rdfs:label "annexid" ;
+    rdfs:domain <https://relaton.org/ontology#BipmStructuredIdentifier> ;
+    rdfs:range xsd:string .
+
 <https://relaton.org/ontology#annotation> a owl:ObjectProperty ;
     rdfs:label "annotation" ;
     rdfs:domain <https://relaton.org/ontology#RubyElement> ;

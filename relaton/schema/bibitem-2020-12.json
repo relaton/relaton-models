@@ -344,6 +344,9 @@
         },
         "appendix": {
           "type": "string"
+        },
+        "annexid": {
+          "type": "string"
         }
       },
       "additionalProperties": false,
