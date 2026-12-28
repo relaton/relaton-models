@@ -282,18 +282,16 @@ enum DocumentRelationType  {
   }
   hasSuccessor {
     definition {
-      The main document has ceased fulfilling some function, and the target document has assumed that
-      function in its stead. Typically applies when the main document is a periodical publication 
-      which has ceased publication, and the target document is a new periodical publication,
-      designated as the continuation of the main document. Inverse of `successorOf` relation.
+      The target document follows the main document in a succession, and assumes its function.
+      The target document can be a successor edition, version or draft, or the continuation of
+      a periodical publication. Inverse of `successorOf` relation.
     }
   }
   successorOf {
     definition {
-      The main document has assumed the function of the target document, which has ceased fulfilling
-      that function. Typically applies when the target document is a periodical publication 
-      which has ceased publication, and the main document is a new periodical publication, 
-      designated as the continuation of the target document. 
+      The main document follows the target document in a succession, and assumes its function.
+      The main document can be a successor edition, version or draft, or the continuation of
+      a periodical publication. Inverse of `hasSuccessor` relation.
     }
   }
   adaptedFrom {

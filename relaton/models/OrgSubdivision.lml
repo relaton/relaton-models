@@ -17,4 +17,9 @@ class OrgSubdivision {
       The subtype of subdivision. (For example, different types of technical committee.)
     }
   }
+  +unitRef: UnitRef[0..1] {
+    definition {
+      The unit record the subdivision is, where the document states it.
+    }
+  }
 }

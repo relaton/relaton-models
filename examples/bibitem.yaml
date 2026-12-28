@@ -48,6 +48,29 @@ bibdata:
         name:
           - class: LocalizedString
             content: CalConnect
+    - class: ContributionInfo
+      role:
+        - class: ContributorRole
+          type: responsible
+      entity:
+        class: Organization
+        name:
+          - class: LocalizedString
+            content: International Organization for Standardization
+        subdivision:
+          - class: OrgSubdivision
+            type: technical-committee
+            subdivision:
+              - class: Organization
+                name:
+                  - class: LocalizedString
+                    content: Geographic information/Geomatics
+            unitRef:
+              class: UnitRef
+              ref: "https://relaton.org/units/iso/tc/211"
+              scheme: iso-reference
+              notation: "ISO/TC 211"
+              at: "2018-10-17"
   language:
     - en
   script:

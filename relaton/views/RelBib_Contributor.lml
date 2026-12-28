@@ -6,6 +6,7 @@ diagram RelBib_Contributor {
   include ../models/Phone.lml
   include ../models/Organization.lml
   include ../models/OrgSubdivision.lml
+  include ../models/UnitRef.lml
   include ../models/VariantOrgName.lml
   include ../models/Address.lml
   include ../models/PersonIdentifier.lml
@@ -33,6 +34,11 @@ diagram RelBib_Contributor {
   association {
     owner Organization
     member OrgSubdivision
+    owner_type direct
+  }
+  association {
+    owner OrgSubdivision
+    member UnitRef
     owner_type direct
   }
   association {

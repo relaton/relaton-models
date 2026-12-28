@@ -768,6 +768,9 @@
 <https://relaton.org/ontology#UniqueIdentifier> a owl:Class ;
     rdfs:label "UniqueIdentifier" .
 
+<https://relaton.org/ontology#UnitRef> a owl:Class ;
+    rdfs:label "UnitRef" .
+
 <https://relaton.org/ontology#UnorderedList> a owl:Class ;
     rdfs:label "UnorderedList" .
 
@@ -1227,26 +1230,50 @@
     rdfs:label "ContributorRoleType" .
 <https://relaton.org/ontology#ContributorRoleType/adapter> a <https://relaton.org/ontology#ContributorRoleType> ;
     rdfs:label "adapter" .
+<https://relaton.org/ontology#ContributorRoleType/approver> a <https://relaton.org/ontology#ContributorRoleType> ;
+    rdfs:label "approver" .
 <https://relaton.org/ontology#ContributorRoleType/author> a <https://relaton.org/ontology#ContributorRoleType> ;
     rdfs:label "author" .
+<https://relaton.org/ontology#ContributorRoleType/authority> a <https://relaton.org/ontology#ContributorRoleType> ;
+    rdfs:label "authority" .
 <https://relaton.org/ontology#ContributorRoleType/authorizer> a <https://relaton.org/ontology#ContributorRoleType> ;
     rdfs:label "authorizer" .
 <https://relaton.org/ontology#ContributorRoleType/distributor> a <https://relaton.org/ontology#ContributorRoleType> ;
     rdfs:label "distributor" .
+<https://relaton.org/ontology#ContributorRoleType/drafter> a <https://relaton.org/ontology#ContributorRoleType> ;
+    rdfs:label "drafter" .
+<https://relaton.org/ontology#ContributorRoleType/drafting-organization> a <https://relaton.org/ontology#ContributorRoleType> ;
+    rdfs:label "drafting-organization" .
 <https://relaton.org/ontology#ContributorRoleType/editor> a <https://relaton.org/ontology#ContributorRoleType> ;
     rdfs:label "editor" .
 <https://relaton.org/ontology#ContributorRoleType/enabler> a <https://relaton.org/ontology#ContributorRoleType> ;
     rdfs:label "enabler" .
+<https://relaton.org/ontology#ContributorRoleType/former> a <https://relaton.org/ontology#ContributorRoleType> ;
+    rdfs:label "former" .
+<https://relaton.org/ontology#ContributorRoleType/issuer> a <https://relaton.org/ontology#ContributorRoleType> ;
+    rdfs:label "issuer" .
+<https://relaton.org/ontology#ContributorRoleType/mirror-of> a <https://relaton.org/ontology#ContributorRoleType> ;
+    rdfs:label "mirror-of" .
+<https://relaton.org/ontology#ContributorRoleType/other> a <https://relaton.org/ontology#ContributorRoleType> ;
+    rdfs:label "other" .
 <https://relaton.org/ontology#ContributorRoleType/owner> a <https://relaton.org/ontology#ContributorRoleType> ;
     rdfs:label "owner" .
 <https://relaton.org/ontology#ContributorRoleType/performer> a <https://relaton.org/ontology#ContributorRoleType> ;
     rdfs:label "performer" .
 <https://relaton.org/ontology#ContributorRoleType/printer> a <https://relaton.org/ontology#ContributorRoleType> ;
     rdfs:label "printer" .
+<https://relaton.org/ontology#ContributorRoleType/proposer> a <https://relaton.org/ontology#ContributorRoleType> ;
+    rdfs:label "proposer" .
 <https://relaton.org/ontology#ContributorRoleType/publisher> a <https://relaton.org/ontology#ContributorRoleType> ;
     rdfs:label "publisher" .
+<https://relaton.org/ontology#ContributorRoleType/rapporteur> a <https://relaton.org/ontology#ContributorRoleType> ;
+    rdfs:label "rapporteur" .
 <https://relaton.org/ontology#ContributorRoleType/realizer> a <https://relaton.org/ontology#ContributorRoleType> ;
     rdfs:label "realizer" .
+<https://relaton.org/ontology#ContributorRoleType/responsible> a <https://relaton.org/ontology#ContributorRoleType> ;
+    rdfs:label "responsible" .
+<https://relaton.org/ontology#ContributorRoleType/secretariat> a <https://relaton.org/ontology#ContributorRoleType> ;
+    rdfs:label "secretariat" .
 <https://relaton.org/ontology#ContributorRoleType/sponsor> a <https://relaton.org/ontology#ContributorRoleType> ;
     rdfs:label "sponsor" .
 <https://relaton.org/ontology#ContributorRoleType/subject> a <https://relaton.org/ontology#ContributorRoleType> ;
@@ -3003,7 +3030,7 @@
 
 <https://relaton.org/ontology#at> a owl:DatatypeProperty ;
     rdfs:label "at" ;
-    rdfs:domain <https://relaton.org/ontology#LocalizedStrings> ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( <https://relaton.org/ontology#LocalizedStrings> <https://relaton.org/ontology#UnitRef> ) ] ;
     rdfs:range xsd:string .
 
 <https://relaton.org/ontology#attribute> a owl:DatatypeProperty ;
@@ -4060,6 +4087,11 @@
     rdfs:domain <https://relaton.org/ontology#ReferenceToCitationElement> ;
     rdfs:range xsd:boolean .
 
+<https://relaton.org/ontology#notation> a owl:DatatypeProperty ;
+    rdfs:label "notation" ;
+    rdfs:domain <https://relaton.org/ontology#UnitRef> ;
+    rdfs:range xsd:string .
+
 <https://relaton.org/ontology#note> a owl:ObjectProperty ;
     rdfs:label "note" ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( <https://relaton.org/ontology#BibliographicItem> <https://relaton.org/ontology#FullName> ) ] ;
@@ -4314,6 +4346,11 @@
     rdfs:domain <https://relaton.org/ontology#RegionType> ;
     rdfs:range xsd:boolean .
 
+<https://relaton.org/ontology#ref> a owl:DatatypeProperty ;
+    rdfs:label "ref" ;
+    rdfs:domain <https://relaton.org/ontology#UnitRef> ;
+    rdfs:range xsd:string .
+
 <https://relaton.org/ontology#reference> a owl:DatatypeProperty ;
     rdfs:label "reference" ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( <https://relaton.org/ontology#Footnote> <https://relaton.org/ontology#TemplateMap> ) ] ;
@@ -4423,7 +4460,7 @@
 
 <https://relaton.org/ontology#scheme> a owl:ObjectProperty ;
     rdfs:label "scheme" ;
-    rdfs:domain [ a owl:Class ; owl:unionOf ( <https://relaton.org/ontology#Attribute> <https://relaton.org/ontology#CitationStyle> ) ] ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( <https://relaton.org/ontology#Attribute> <https://relaton.org/ontology#CitationStyle> <https://relaton.org/ontology#UnitRef> ) ] ;
     rdfs:range [ a owl:Class ; owl:unionOf ( <https://relaton.org/ontology#CitationScheme> xsd:string ) ] .
 
 <https://relaton.org/ontology#schemeName> a owl:DatatypeProperty ;
@@ -4893,6 +4930,11 @@
 <https://relaton.org/ontology#types> a owl:DatatypeProperty ;
     rdfs:label "types" ;
     rdfs:domain <https://relaton.org/ontology#CitationStyle> .
+
+<https://relaton.org/ontology#unitRef> a owl:ObjectProperty ;
+    rdfs:label "unitRef" ;
+    rdfs:domain <https://relaton.org/ontology#OrgSubdivision> ;
+    rdfs:range <https://relaton.org/ontology#UnitRef> .
 
 <https://relaton.org/ontology#updatesDocumentType> a owl:ObjectProperty ;
     rdfs:label "updatesDocumentType" ;
