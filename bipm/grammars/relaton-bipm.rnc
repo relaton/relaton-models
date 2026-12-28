@@ -17,7 +17,9 @@ DocumentType =
 structuredidentifier = element structuredidentifier {
   element docnumber { text },
   element part { text }?,
-  element appendix { text }?
+  element subpart { text }?,
+  element appendix { text }?,
+  element annexid { text }?
 }
 
 }
