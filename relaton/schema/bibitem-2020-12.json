@@ -4238,16 +4238,28 @@
     "ContributorRoleType": {
       "enum": [
         "adapter",
+        "approver",
         "author",
+        "authority",
         "authorizer",
         "distributor",
+        "drafter",
+        "drafting-organization",
         "editor",
         "enabler",
+        "former",
+        "issuer",
+        "mirror-of",
+        "other",
         "owner",
         "performer",
         "printer",
+        "proposer",
         "publisher",
+        "rapporteur",
         "realizer",
+        "responsible",
+        "secretariat",
         "sponsor",
         "subject",
         "translator"
@@ -4794,6 +4806,9 @@
         },
         "subtype": {
           "type": "string"
+        },
+        "unitRef": {
+          "$ref": "#/$defs/UnitRef"
         }
       },
       "additionalProperties": false
@@ -5362,6 +5377,28 @@
       "required": [
         "content"
       ]
+    },
+    "UnitRef": {
+      "type": "object",
+      "title": "UnitRef",
+      "properties": {
+        "class": {
+          "type": "string"
+        },
+        "ref": {
+          "type": "string"
+        },
+        "scheme": {
+          "type": "string"
+        },
+        "notation": {
+          "type": "string"
+        },
+        "at": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
     },
     "Uri": {
       "type": "string",

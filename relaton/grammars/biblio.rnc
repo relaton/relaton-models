@@ -154,7 +154,19 @@ ContributorRoleType =
   "owner" |
   "authorizer" |
   "enabler" |
-  "subject"
+  "subject" |
+  "responsible" |
+  "other" |
+  "former" |
+  "drafter" |
+  "approver" |
+  "secretariat" |
+  "proposer" |
+  "authority" |
+  "issuer" |
+  "drafting-organization" |
+  "mirror-of" |
+  "rapporteur"
 
 ## A description of the role of the contributor in the production of a bibliographic item
 role =
@@ -299,7 +311,23 @@ subdivision = element subdivision {
    ## The subtype of subdivision; e.g. different types of technical committee
    attribute subtype { text }?,
    ## The subdivision, modelled recursively as an organization
-   OrganizationType 
+   OrganizationType,
+   ## The unit record the subdivision is, where the document states it
+   ## (relaton/relaton#680)
+   unitRef?
+}
+
+## A reference to a unit record of the organizational-unit register: the identifier the body gives the unit, in its scheme, and the date the unit is meant where the reference is dated. The register resolves the reference; the subdivision keeps the reference it was given
+unitRef = element unitRef {
+   ## The register URI of the unit record
+   attribute ref { text }?,
+   ## The identifier scheme the notation is stated in
+   attribute scheme { text }?,
+   ## The unit's identifier in the scheme, as the body writes it
+   attribute notation { text }?,
+   ## The date the reference is at: the unit the register's records state is current then, where the designation is reused across periods
+   attribute at { text }?,
+   empty
 }
 
 logo = element logo {

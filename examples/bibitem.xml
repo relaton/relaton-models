@@ -26,6 +26,16 @@
     </organization>
   </contributor>
   <contributor><role type="printer"/><organization><name>CalConnect Print Services</name></organization></contributor>
+  <contributor>
+    <role type="responsible"/>
+    <organization>
+      <name>International Organization for Standardization</name>
+      <subdivision type="technical-committee">
+        <name>Geographic information/Geomatics</name>
+        <unitRef ref="https://relaton.org/units/iso/tc/211" scheme="iso-reference" notation="ISO/TC 211" at="2018-10-17"/>
+      </subdivision>
+    </organization>
+  </contributor>
   <edition audience="student">1</edition>
   <language>en</language>
   <script>Latn</script>
