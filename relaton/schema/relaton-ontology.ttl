@@ -23,6 +23,12 @@
 <https://relaton.org/ontology#AdmonitionBlock> a owl:Class ;
     rdfs:label "AdmonitionBlock" .
 
+<https://relaton.org/ontology#AdobeBibDataExtensionType> a owl:Class ;
+    rdfs:label "AdobeBibDataExtensionType" .
+
+<https://relaton.org/ontology#AdobeBibliographicItem> a owl:Class ;
+    rdfs:label "AdobeBibliographicItem" .
+
 <https://relaton.org/ontology#Affiliation> a owl:Class ;
     rdfs:label "Affiliation" .
 
@@ -118,6 +124,12 @@
 
 <https://relaton.org/ontology#Bookmark> a owl:Class ;
     rdfs:label "Bookmark" .
+
+<https://relaton.org/ontology#BshBibDataExtensionType> a owl:Class ;
+    rdfs:label "BshBibDataExtensionType" .
+
+<https://relaton.org/ontology#BshBibliographicItem> a owl:Class ;
+    rdfs:label "BshBibliographicItem" .
 
 <https://relaton.org/ontology#BsiBibDataExtensionType> a owl:Class ;
     rdfs:label "BsiBibDataExtensionType" .
@@ -798,6 +810,12 @@
 <https://relaton.org/ontology#W3cProjectGroup> a owl:Class ;
     rdfs:label "W3cProjectGroup" .
 
+<https://relaton.org/ontology#WmoBibDataExtensionType> a owl:Class ;
+    rdfs:label "WmoBibDataExtensionType" .
+
+<https://relaton.org/ontology#WmoBibliographicItem> a owl:Class ;
+    rdfs:label "WmoBibliographicItem" .
+
 ### Enumerations
 
 <https://relaton.org/ontology#AdmonitionType> a owl:Class ;
@@ -812,6 +830,13 @@
     rdfs:label "tip" .
 <https://relaton.org/ontology#AdmonitionType/warning> a <https://relaton.org/ontology#AdmonitionType> ;
     rdfs:label "warning" .
+
+<https://relaton.org/ontology#AdobeDocumentType> a owl:Class ;
+    rdfs:label "AdobeDocumentType" .
+<https://relaton.org/ontology#AdobeDocumentType/publication> a <https://relaton.org/ontology#AdobeDocumentType> ;
+    rdfs:label "publication" .
+<https://relaton.org/ontology#AdobeDocumentType/tech-note> a <https://relaton.org/ontology#AdobeDocumentType> ;
+    rdfs:label "tech-note" .
 
 <https://relaton.org/ontology#AmendPosition> a owl:Class ;
     rdfs:label "AmendPosition" .
@@ -2862,6 +2887,19 @@
 <https://relaton.org/ontology#W3cDocumentType/workingDraft> a <https://relaton.org/ontology#W3cDocumentType> ;
     rdfs:label "workingDraft" .
 
+<https://relaton.org/ontology#WmoDocumentType> a owl:Class ;
+    rdfs:label "WmoDocumentType" .
+<https://relaton.org/ontology#WmoDocumentType/report> a <https://relaton.org/ontology#WmoDocumentType> ;
+    rdfs:label "report" .
+<https://relaton.org/ontology#WmoDocumentType/specification> a <https://relaton.org/ontology#WmoDocumentType> ;
+    rdfs:label "specification" .
+<https://relaton.org/ontology#WmoDocumentType/technical-document> a <https://relaton.org/ontology#WmoDocumentType> ;
+    rdfs:label "technical-document" .
+<https://relaton.org/ontology#WmoDocumentType/technical-regulations> a <https://relaton.org/ontology#WmoDocumentType> ;
+    rdfs:label "technical-regulations" .
+<https://relaton.org/ontology#WmoDocumentType/technical-report> a <https://relaton.org/ontology#WmoDocumentType> ;
+    rdfs:label "technical-report" .
+
 ### Properties
 
 <https://relaton.org/ontology#aapStatusCode> a owl:ObjectProperty ;
@@ -3238,6 +3276,11 @@
     rdfs:domain <https://relaton.org/ontology#FullName> ;
     rdfs:range <https://relaton.org/ontology#LocalizedString> .
 
+<https://relaton.org/ontology#completedWith> a owl:DatatypeProperty ;
+    rdfs:label "completedWith" ;
+    rdfs:domain <https://relaton.org/ontology#BshBibDataExtensionType> ;
+    rdfs:range xsd:string .
+
 <https://relaton.org/ontology#completenameUpcase> a owl:DatatypeProperty ;
     rdfs:label "completenameUpcase" ;
     rdfs:domain <https://relaton.org/ontology#NameFormRules> ;
@@ -3503,8 +3546,8 @@
 
 <https://relaton.org/ontology#ext> a owl:ObjectProperty ;
     rdfs:label "ext" ;
-    rdfs:domain [ a owl:Class ; owl:unionOf ( <https://relaton.org/ontology#BibData> <https://relaton.org/ontology#BsiBibliographicItem> <https://relaton.org/ontology#EtsiBibliographicItem> <https://relaton.org/ontology#IecBibliographicItem> <https://relaton.org/ontology#IetfBibliographicItem> <https://relaton.org/ontology#IsoBibliographicItem> <https://relaton.org/ontology#JisBibliographicItem> <https://relaton.org/ontology#PlateauBibliographicItem> <https://relaton.org/ontology#RiboseBibliographicItem> <https://relaton.org/ontology#UnBibliographicItem> ) ] ;
-    rdfs:range [ a owl:Class ; owl:unionOf ( <https://relaton.org/ontology#BibDataExtensionType> <https://relaton.org/ontology#BsiBibDataExtensionType> <https://relaton.org/ontology#EtsiBibDataExtensionType> <https://relaton.org/ontology#IecBibDataExtensionType> <https://relaton.org/ontology#IetfBibDataExtensionType> <https://relaton.org/ontology#IsoBibDataExtensionType> <https://relaton.org/ontology#JisBibDataExtensionType> <https://relaton.org/ontology#PlateauBibDataExtensionType> <https://relaton.org/ontology#RiboseBibDataExtensionType> <https://relaton.org/ontology#UnBibDataExtensionType> ) ] .
+    rdfs:domain [ a owl:Class ; owl:unionOf ( <https://relaton.org/ontology#AdobeBibliographicItem> <https://relaton.org/ontology#BibData> <https://relaton.org/ontology#BshBibliographicItem> <https://relaton.org/ontology#BsiBibliographicItem> <https://relaton.org/ontology#EtsiBibliographicItem> <https://relaton.org/ontology#IecBibliographicItem> <https://relaton.org/ontology#IetfBibliographicItem> <https://relaton.org/ontology#IsoBibliographicItem> <https://relaton.org/ontology#JisBibliographicItem> <https://relaton.org/ontology#PlateauBibliographicItem> <https://relaton.org/ontology#RiboseBibliographicItem> <https://relaton.org/ontology#UnBibliographicItem> <https://relaton.org/ontology#WmoBibliographicItem> ) ] ;
+    rdfs:range [ a owl:Class ; owl:unionOf ( <https://relaton.org/ontology#AdobeBibDataExtensionType> <https://relaton.org/ontology#BibDataExtensionType> <https://relaton.org/ontology#BshBibDataExtensionType> <https://relaton.org/ontology#BsiBibDataExtensionType> <https://relaton.org/ontology#EtsiBibDataExtensionType> <https://relaton.org/ontology#IecBibDataExtensionType> <https://relaton.org/ontology#IetfBibDataExtensionType> <https://relaton.org/ontology#IsoBibDataExtensionType> <https://relaton.org/ontology#JisBibDataExtensionType> <https://relaton.org/ontology#PlateauBibDataExtensionType> <https://relaton.org/ontology#RiboseBibDataExtensionType> <https://relaton.org/ontology#UnBibDataExtensionType> <https://relaton.org/ontology#WmoBibDataExtensionType> ) ] .
 
 <https://relaton.org/ontology#extended> a owl:DatatypeProperty ;
     rdfs:label "extended" ;
@@ -3602,8 +3645,8 @@
 
 <https://relaton.org/ontology#format> a owl:ObjectProperty ;
     rdfs:label "format" ;
-    rdfs:domain <https://relaton.org/ontology#FormattedString> ;
-    rdfs:range <https://relaton.org/ontology#StringFormat> .
+    rdfs:domain [ a owl:Class ; owl:unionOf ( <https://relaton.org/ontology#BshBibDataExtensionType> <https://relaton.org/ontology#FormattedString> ) ] ;
+    rdfs:range [ a owl:Class ; owl:unionOf ( <https://relaton.org/ontology#StringFormat> xsd:string ) ] .
 
 <https://relaton.org/ontology#formatted-initials> a owl:ObjectProperty ;
     rdfs:label "formatted-initials" ;
@@ -4094,8 +4137,8 @@
 
 <https://relaton.org/ontology#note> a owl:ObjectProperty ;
     rdfs:label "note" ;
-    rdfs:domain [ a owl:Class ; owl:unionOf ( <https://relaton.org/ontology#BibliographicItem> <https://relaton.org/ontology#FullName> ) ] ;
-    rdfs:range [ a owl:Class ; owl:unionOf ( <https://relaton.org/ontology#LocalizedString> <https://relaton.org/ontology#TypedNote> ) ] .
+    rdfs:domain [ a owl:Class ; owl:unionOf ( <https://relaton.org/ontology#BibliographicItem> <https://relaton.org/ontology#BshBibDataExtensionType> <https://relaton.org/ontology#FullName> ) ] ;
+    rdfs:range [ a owl:Class ; owl:unionOf ( <https://relaton.org/ontology#LocalizedString> <https://relaton.org/ontology#TypedNote> xsd:string ) ] .
 
 <https://relaton.org/ontology#notes> a owl:ObjectProperty ;
     rdfs:label "notes" ;
@@ -4254,8 +4297,8 @@
 
 <https://relaton.org/ontology#price> a owl:ObjectProperty ;
     rdfs:label "price" ;
-    rdfs:domain <https://relaton.org/ontology#BibliographicItem> ;
-    rdfs:range <https://relaton.org/ontology#PriceType> .
+    rdfs:domain [ a owl:Class ; owl:unionOf ( <https://relaton.org/ontology#BibliographicItem> <https://relaton.org/ontology#BshBibDataExtensionType> ) ] ;
+    rdfs:range [ a owl:Class ; owl:unionOf ( <https://relaton.org/ontology#PriceType> xsd:string ) ] .
 
 <https://relaton.org/ontology#priceCode> a owl:DatatypeProperty ;
     rdfs:label "priceCode" ;
@@ -4325,6 +4368,16 @@
 <https://relaton.org/ontology#publicKey> a owl:DatatypeProperty ;
     rdfs:label "publicKey" ;
     rdfs:domain <https://relaton.org/ontology#Signature> ;
+    rdfs:range xsd:string .
+
+<https://relaton.org/ontology#publicationSlug> a owl:DatatypeProperty ;
+    rdfs:label "publicationSlug" ;
+    rdfs:domain <https://relaton.org/ontology#AdobeBibDataExtensionType> ;
+    rdfs:range xsd:string .
+
+<https://relaton.org/ontology#publisherRef> a owl:DatatypeProperty ;
+    rdfs:label "publisherRef" ;
+    rdfs:domain <https://relaton.org/ontology#BshBibDataExtensionType> ;
     rdfs:range xsd:string .
 
 <https://relaton.org/ontology#punct> a owl:DatatypeProperty ;
@@ -4573,6 +4626,11 @@
     rdfs:domain [ a owl:Class ; owl:unionOf ( <https://relaton.org/ontology#AltSource> <https://relaton.org/ontology#BsiBibliographicItem> <https://relaton.org/ontology#FigureBlock> <https://relaton.org/ontology#IsoBibliographicItem> <https://relaton.org/ontology#ItuBibliographicItem> <https://relaton.org/ontology#Media> <https://relaton.org/ontology#QuoteBlock> ) ] ;
     rdfs:range [ a owl:Class ; owl:unionOf ( <https://relaton.org/ontology#ReferenceToCitationElement> <https://relaton.org/ontology#TypedUri> xsd:string ) ] .
 
+<https://relaton.org/ontology#sourceRepoPath> a owl:DatatypeProperty ;
+    rdfs:label "sourceRepoPath" ;
+    rdfs:domain <https://relaton.org/ontology#AdobeBibDataExtensionType> ;
+    rdfs:range xsd:string .
+
 <https://relaton.org/ontology#spellingSystem> a owl:DatatypeProperty ;
     rdfs:label "spellingSystem" ;
     rdfs:domain <https://relaton.org/ontology#LocalizedString> .
@@ -4797,6 +4855,11 @@
     rdfs:domain <https://relaton.org/ontology#TextTableRow> ;
     rdfs:range <https://relaton.org/ontology#TableCell> .
 
+<https://relaton.org/ontology#techNoteNumber> a owl:DatatypeProperty ;
+    rdfs:label "techNoteNumber" ;
+    rdfs:domain <https://relaton.org/ontology#AdobeBibDataExtensionType> ;
+    rdfs:range xsd:string .
+
 <https://relaton.org/ontology#technicalCommittee> a owl:ObjectProperty ;
     rdfs:label "technicalCommittee" ;
     rdfs:domain <https://relaton.org/ontology#IsoProjectGroup> ;
@@ -4919,8 +4982,8 @@
 
 <https://relaton.org/ontology#type> a owl:ObjectProperty ;
     rdfs:label "type" ;
-    rdfs:domain [ a owl:Class ; owl:unionOf ( <https://relaton.org/ontology#AdmonitionBlock> <https://relaton.org/ontology#AltSource> <https://relaton.org/ontology#BibItemLocality> <https://relaton.org/ontology#BibItemSize> <https://relaton.org/ontology#BibliographicDate> <https://relaton.org/ontology#BibliographicItem> <https://relaton.org/ontology#BipmBibliographicDate> <https://relaton.org/ontology#BipmBibliographicItem> <https://relaton.org/ontology#BsiBibliographicItem> <https://relaton.org/ontology#Callout> <https://relaton.org/ontology#CcBibliographicItem> <https://relaton.org/ontology#CcTechnicalCommittee> <https://relaton.org/ontology#ContributorRole> <https://relaton.org/ontology#CsaBibliographicItem> <https://relaton.org/ontology#Depiction> <https://relaton.org/ontology#DocumentIdentifier> <https://relaton.org/ontology#DocumentRelation> <https://relaton.org/ontology#EtsiBibliographicItem> <https://relaton.org/ontology#Footnote> <https://relaton.org/ontology#GbBibliographicItem> <https://relaton.org/ontology#GbTechnicalCommittee> <https://relaton.org/ontology#IecBibliographicItem> <https://relaton.org/ontology#IeeeBibliographicDate> <https://relaton.org/ontology#IeeeBibliographicItem> <https://relaton.org/ontology#IeeeDocumentIdentifier> <https://relaton.org/ontology#IeeeDocumentRelation> <https://relaton.org/ontology#IeeeKeyword> <https://relaton.org/ontology#IetfBibliographicItem> <https://relaton.org/ontology#IhoBibliographicDate> <https://relaton.org/ontology#IhoBibliographicItem> <https://relaton.org/ontology#IhoPubSeriesType> <https://relaton.org/ontology#IsoBibliographicItem> <https://relaton.org/ontology#IsoSubGroup> <https://relaton.org/ontology#ItuBibliographicItem> <https://relaton.org/ontology#ItuGroup> <https://relaton.org/ontology#JisBibliographicItem> <https://relaton.org/ontology#JisStructuredIdentifier> <https://relaton.org/ontology#Logo> <https://relaton.org/ontology#M3aawgBibliographicItem> <https://relaton.org/ontology#Media> <https://relaton.org/ontology#NistBibliographicDate> <https://relaton.org/ontology#NistBibliographicItem> <https://relaton.org/ontology#NistDocumentRelation> <https://relaton.org/ontology#NistPubSeriesType> <https://relaton.org/ontology#OgcBibliographicItem> <https://relaton.org/ontology#OgcSubGroup> <https://relaton.org/ontology#OrderedList> <https://relaton.org/ontology#OrgIdentifier> <https://relaton.org/ontology#OrgSubdivision> <https://relaton.org/ontology#PersonIdentifier> <https://relaton.org/ontology#Phone> <https://relaton.org/ontology#PlateauBibliographicItem> <https://relaton.org/ontology#ReferenceElement> <https://relaton.org/ontology#RelatonCollection> <https://relaton.org/ontology#ReviewBlock> <https://relaton.org/ontology#RiboseBibliographicItem> <https://relaton.org/ontology#SeriesType> <https://relaton.org/ontology#TypeTemplate> <https://relaton.org/ontology#TypedNote> <https://relaton.org/ontology#TypedTitleString> <https://relaton.org/ontology#TypedUri> <https://relaton.org/ontology#UnBibliographicItem> <https://relaton.org/ontology#VariantFullName> <https://relaton.org/ontology#VariantOrgName> <https://relaton.org/ontology#VocabIdType> ) ] ;
-    rdfs:range [ a owl:Class ; owl:unionOf ( <https://relaton.org/ontology#AdmonitionType> <https://relaton.org/ontology#BibItemSizeType> <https://relaton.org/ontology#BibItemType> <https://relaton.org/ontology#BibliographicDateType> <https://relaton.org/ontology#BipmBibliographicDateType> <https://relaton.org/ontology#BipmDocumentType> <https://relaton.org/ontology#BsiDocumentType> <https://relaton.org/ontology#CcDocumentType> <https://relaton.org/ontology#CcTechnicalCommitteeType> <https://relaton.org/ontology#ContributorRoleType> <https://relaton.org/ontology#CsaDocumentType> <https://relaton.org/ontology#DocumentRelationType> <https://relaton.org/ontology#EtsiDocumentType> <https://relaton.org/ontology#GbDocumentType> <https://relaton.org/ontology#GbTechnicalCommitteeType> <https://relaton.org/ontology#IecDocumentType> <https://relaton.org/ontology#IeeeBibliographicDateType> <https://relaton.org/ontology#IeeeDocumentRelationType> <https://relaton.org/ontology#IeeeDocumentType> <https://relaton.org/ontology#IeeeKeywordType> <https://relaton.org/ontology#IetfDocumentType> <https://relaton.org/ontology#IhoBibliographicDateType> <https://relaton.org/ontology#IhoDocumentType> <https://relaton.org/ontology#IsoDocumentType> <https://relaton.org/ontology#ItuDocumentType> <https://relaton.org/ontology#ItuGroupType> <https://relaton.org/ontology#JisDocumentType> <https://relaton.org/ontology#M3aawgDocumentType> <https://relaton.org/ontology#NistBibliographicDateType> <https://relaton.org/ontology#NistDocumentRelationType> <https://relaton.org/ontology#OgcDocumentType> <https://relaton.org/ontology#OrderedListType> <https://relaton.org/ontology#PlateauDocumentType> <https://relaton.org/ontology#ReferenceFormat> <https://relaton.org/ontology#RiboseDocumentType> <https://relaton.org/ontology#SeriesTypeType> <https://relaton.org/ontology#SpecificLocalityType> <https://relaton.org/ontology#TemplateType> <https://relaton.org/ontology#TitleType> <https://relaton.org/ontology#UnDocumentType> xsd:string ) ] .
+    rdfs:domain [ a owl:Class ; owl:unionOf ( <https://relaton.org/ontology#AdmonitionBlock> <https://relaton.org/ontology#AdobeBibliographicItem> <https://relaton.org/ontology#AltSource> <https://relaton.org/ontology#BibItemLocality> <https://relaton.org/ontology#BibItemSize> <https://relaton.org/ontology#BibliographicDate> <https://relaton.org/ontology#BibliographicItem> <https://relaton.org/ontology#BipmBibliographicDate> <https://relaton.org/ontology#BipmBibliographicItem> <https://relaton.org/ontology#BsiBibliographicItem> <https://relaton.org/ontology#Callout> <https://relaton.org/ontology#CcBibliographicItem> <https://relaton.org/ontology#CcTechnicalCommittee> <https://relaton.org/ontology#ContributorRole> <https://relaton.org/ontology#CsaBibliographicItem> <https://relaton.org/ontology#Depiction> <https://relaton.org/ontology#DocumentIdentifier> <https://relaton.org/ontology#DocumentRelation> <https://relaton.org/ontology#EtsiBibliographicItem> <https://relaton.org/ontology#Footnote> <https://relaton.org/ontology#GbBibliographicItem> <https://relaton.org/ontology#GbTechnicalCommittee> <https://relaton.org/ontology#IecBibliographicItem> <https://relaton.org/ontology#IeeeBibliographicDate> <https://relaton.org/ontology#IeeeBibliographicItem> <https://relaton.org/ontology#IeeeDocumentIdentifier> <https://relaton.org/ontology#IeeeDocumentRelation> <https://relaton.org/ontology#IeeeKeyword> <https://relaton.org/ontology#IetfBibliographicItem> <https://relaton.org/ontology#IhoBibliographicDate> <https://relaton.org/ontology#IhoBibliographicItem> <https://relaton.org/ontology#IhoPubSeriesType> <https://relaton.org/ontology#IsoBibliographicItem> <https://relaton.org/ontology#IsoSubGroup> <https://relaton.org/ontology#ItuBibliographicItem> <https://relaton.org/ontology#ItuGroup> <https://relaton.org/ontology#JisBibliographicItem> <https://relaton.org/ontology#JisStructuredIdentifier> <https://relaton.org/ontology#Logo> <https://relaton.org/ontology#M3aawgBibliographicItem> <https://relaton.org/ontology#Media> <https://relaton.org/ontology#NistBibliographicDate> <https://relaton.org/ontology#NistBibliographicItem> <https://relaton.org/ontology#NistDocumentRelation> <https://relaton.org/ontology#NistPubSeriesType> <https://relaton.org/ontology#OgcBibliographicItem> <https://relaton.org/ontology#OgcSubGroup> <https://relaton.org/ontology#OrderedList> <https://relaton.org/ontology#OrgIdentifier> <https://relaton.org/ontology#OrgSubdivision> <https://relaton.org/ontology#PersonIdentifier> <https://relaton.org/ontology#Phone> <https://relaton.org/ontology#PlateauBibliographicItem> <https://relaton.org/ontology#ReferenceElement> <https://relaton.org/ontology#RelatonCollection> <https://relaton.org/ontology#ReviewBlock> <https://relaton.org/ontology#RiboseBibliographicItem> <https://relaton.org/ontology#SeriesType> <https://relaton.org/ontology#TypeTemplate> <https://relaton.org/ontology#TypedNote> <https://relaton.org/ontology#TypedTitleString> <https://relaton.org/ontology#TypedUri> <https://relaton.org/ontology#UnBibliographicItem> <https://relaton.org/ontology#VariantFullName> <https://relaton.org/ontology#VariantOrgName> <https://relaton.org/ontology#VocabIdType> <https://relaton.org/ontology#WmoBibliographicItem> ) ] ;
+    rdfs:range [ a owl:Class ; owl:unionOf ( <https://relaton.org/ontology#AdmonitionType> <https://relaton.org/ontology#AdobeDocumentType> <https://relaton.org/ontology#BibItemSizeType> <https://relaton.org/ontology#BibItemType> <https://relaton.org/ontology#BibliographicDateType> <https://relaton.org/ontology#BipmBibliographicDateType> <https://relaton.org/ontology#BipmDocumentType> <https://relaton.org/ontology#BsiDocumentType> <https://relaton.org/ontology#CcDocumentType> <https://relaton.org/ontology#CcTechnicalCommitteeType> <https://relaton.org/ontology#ContributorRoleType> <https://relaton.org/ontology#CsaDocumentType> <https://relaton.org/ontology#DocumentRelationType> <https://relaton.org/ontology#EtsiDocumentType> <https://relaton.org/ontology#GbDocumentType> <https://relaton.org/ontology#GbTechnicalCommitteeType> <https://relaton.org/ontology#IecDocumentType> <https://relaton.org/ontology#IeeeBibliographicDateType> <https://relaton.org/ontology#IeeeDocumentRelationType> <https://relaton.org/ontology#IeeeDocumentType> <https://relaton.org/ontology#IeeeKeywordType> <https://relaton.org/ontology#IetfDocumentType> <https://relaton.org/ontology#IhoBibliographicDateType> <https://relaton.org/ontology#IhoDocumentType> <https://relaton.org/ontology#IsoDocumentType> <https://relaton.org/ontology#ItuDocumentType> <https://relaton.org/ontology#ItuGroupType> <https://relaton.org/ontology#JisDocumentType> <https://relaton.org/ontology#M3aawgDocumentType> <https://relaton.org/ontology#NistBibliographicDateType> <https://relaton.org/ontology#NistDocumentRelationType> <https://relaton.org/ontology#OgcDocumentType> <https://relaton.org/ontology#OrderedListType> <https://relaton.org/ontology#PlateauDocumentType> <https://relaton.org/ontology#ReferenceFormat> <https://relaton.org/ontology#RiboseDocumentType> <https://relaton.org/ontology#SeriesTypeType> <https://relaton.org/ontology#SpecificLocalityType> <https://relaton.org/ontology#TemplateType> <https://relaton.org/ontology#TitleType> <https://relaton.org/ontology#UnDocumentType> <https://relaton.org/ontology#WmoDocumentType> xsd:string ) ] .
 
 <https://relaton.org/ontology#typeAbbreviation> a owl:ObjectProperty ;
     rdfs:label "typeAbbreviation" ;
@@ -4954,6 +5017,11 @@
 <https://relaton.org/ontology#url> a owl:DatatypeProperty ;
     rdfs:label "url" ;
     rdfs:domain <https://relaton.org/ontology#IeeeDocumentRelation> .
+
+<https://relaton.org/ontology#urn> a owl:DatatypeProperty ;
+    rdfs:label "urn" ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( <https://relaton.org/ontology#AdobeBibDataExtensionType> <https://relaton.org/ontology#WmoBibDataExtensionType> ) ] ;
+    rdfs:range xsd:string .
 
 <https://relaton.org/ontology#validity> a owl:ObjectProperty ;
     rdfs:label "validity" ;
@@ -5012,6 +5080,11 @@
     rdfs:label "vocabid" ;
     rdfs:domain <https://relaton.org/ontology#KeywordType> ;
     rdfs:range <https://relaton.org/ontology#VocabIdType> .
+
+<https://relaton.org/ontology#webpage> a owl:DatatypeProperty ;
+    rdfs:label "webpage" ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( <https://relaton.org/ontology#AdobeBibDataExtensionType> <https://relaton.org/ontology#WmoBibDataExtensionType> ) ] ;
+    rdfs:range xsd:string .
 
 <https://relaton.org/ontology#width> a owl:DatatypeProperty ;
     rdfs:label "width" ;

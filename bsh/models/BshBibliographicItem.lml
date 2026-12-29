@@ -1,0 +1,6 @@
+class BshBibliographicItem {
+  definition {
+    Bibliographic description of a BSH document.
+  }
+  +ext: BshBibDataExtensionType
+}

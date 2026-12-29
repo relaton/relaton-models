@@ -1,0 +1,12 @@
+base: relaton
+constrain:
+  BibliographicItem.docidentifier: 1..*
+  BibliographicItem.title: 1..*
+enums:
+  WmoDocumentType:
+  - report
+  - specification
+  - technical-document
+  - technical-regulations
+  - technical-report
+profile: wmo/1.0

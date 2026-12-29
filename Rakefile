@@ -99,6 +99,7 @@ task :parity do
     "BibItemType" => ["BibItemType", "relaton/grammars/biblio.rnc"],
     "BibliographicDateType" => ["BibliographicDateType", "relaton/grammars/biblio.rnc"],
     "ContributorRoleType" => ["ContributorRoleType", "relaton/grammars/biblio.rnc"],
+    "AdobeDocumentType" => ["DocumentType", "adobe/grammars/relaton-adobe.rnc"],
     "BsiDocumentType" => ["DocumentType", "bsi/grammars/relaton-bsi.rnc"],
     "GbDocumentType" => ["DocumentType", "gb/grammars/relaton-gb.rnc"],
     "IeeeDocumentType" => ["DocumentType", "ieee/grammars/relaton-ieee.rnc"],
@@ -112,7 +113,8 @@ task :parity do
     "M3aawgDocumentType" => ["DocumentType", "m3aawg/grammars/relaton-m3aawg.rnc"],
     "RiboseDocumentType" => ["DocumentType", "ribose/grammars/relaton-ribose.rnc"],
     "UnDocumentType" => ["DocumentType", "un/grammars/relaton-un.rnc"],
-    "ItuDocumentType" => ["DocumentType", "itu/grammars/relaton-itu.rnc"]
+    "ItuDocumentType" => ["DocumentType", "itu/grammars/relaton-itu.rnc"],
+    "WmoDocumentType" => ["DocumentType", "wmo/grammars/relaton-wmo.rnc"]
   }
   vocab_parity.each do |lml_type, (rnc_name, rnc_path)|
     lml_file = Dir["*/models/**/#{lml_type}.lml"].first || Dir["*/models/#{lml_type}.lml"].first

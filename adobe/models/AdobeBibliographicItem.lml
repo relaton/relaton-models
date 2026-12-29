@@ -1,0 +1,7 @@
+class AdobeBibliographicItem {
+  definition {
+    Bibliographic description of an Adobe document.
+  }
+  +type: AdobeDocumentType
+  +ext: AdobeBibDataExtensionType
+}

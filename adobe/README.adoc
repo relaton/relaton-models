@@ -1,0 +1,15 @@
+= Relaton Adobe bibliographic model
+
+Bibliographic model for Adobe — the flavour overlay of the shared RelBib
+BibliographicItem model.
+
+This directory is the `adobe` flavour of the unified
+https://github.com/relaton/relaton-models[relaton-models] repository.
+
+== Layout
+
+* `models/`, `views/` — LutaML model sources
+* `images/` — generated model diagrams, committed
+* `grammars/relaton-adobe.rnc` — the flavour grammar overlay
+
+Diagrams regenerate via the root `Rakefile` (`bundle exec rake render`).

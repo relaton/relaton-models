@@ -1,0 +1,24 @@
+include "biblio-standoc.rnc" {
+
+DocumentType =
+  "tech-note" | "publication"
+
+}
+
+BibDataExtensionType &=
+  ## URN that identifies the Adobe document. For example, urn:adobe:tech-note:5014.
+  urn?,
+  ## Canonical web location of the document.
+  webpage?,
+  ## Adobe Technical Note number. Applies to documents of type tech-note.
+  tech_note_number?,
+  ## Path of the document in its source repository. For example, a path in adobe-type-tools/font-tech-notes.
+  source_repo_path?,
+  ## Slug that identifies a named publication. For example, adobe-glyph-list.
+  publication_slug?
+
+urn = element urn { text }
+webpage = element webpage { text }
+tech_note_number = element tech_note_number { text }
+source_repo_path = element source_repo_path { text }
+publication_slug = element publication_slug { text }

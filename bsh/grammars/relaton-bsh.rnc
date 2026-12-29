@@ -1,0 +1,21 @@
+include "biblio-standoc.rnc" {
+
+}
+
+BibDataExtensionType &=
+  ## Physical format of the publication, as given in the BSH catalogue.
+  bsh_format?,
+  ## Catalogue price of the publication, including the currency.
+  bsh_price?,
+  ## Issue of Nachrichten für Seefahrer that the edition is completed with.
+  completed_with?,
+  ## BSH organizational unit responsible for the publication.
+  publisher_ref?,
+  ## Catalogue note on the edition.
+  bsh_note?
+
+bsh_format = element format { text }
+bsh_price = element price { text }
+completed_with = element completed_with { text }
+publisher_ref = element publisher_ref { text }
+bsh_note = element note { text }

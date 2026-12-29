@@ -1,0 +1,15 @@
+= Relaton WMO bibliographic model
+
+Bibliographic model for WMO (World Meteorological Organization) — the flavour overlay of the shared RelBib
+BibliographicItem model.
+
+This directory is the `wmo` flavour of the unified
+https://github.com/relaton/relaton-models[relaton-models] repository.
+
+== Layout
+
+* `models/`, `views/` — LutaML model sources
+* `images/` — generated model diagrams, committed
+* `grammars/relaton-wmo.rnc` — the flavour grammar overlay
+
+Diagrams regenerate via the root `Rakefile` (`bundle exec rake render`).

@@ -1,0 +1,30 @@
+class AdobeBibDataExtensionType {
+  definition {
+    Extension point for bibliographical definitions of Adobe documents.
+  }
+  +urn: String[0..1] {
+    definition {
+      URN that identifies the Adobe document. For example, urn:adobe:tech-note:5014.
+    }
+  }
+  +webpage: String[0..1] {
+    definition {
+      Canonical web location of the document.
+    }
+  }
+  +techNoteNumber: String[0..1] {
+    definition {
+      Adobe Technical Note number. Applies to documents of type tech-note.
+    }
+  }
+  +sourceRepoPath: String[0..1] {
+    definition {
+      Path of the document in its source repository. For example, a path in adobe-type-tools/font-tech-notes.
+    }
+  }
+  +publicationSlug: String[0..1] {
+    definition {
+      Slug that identifies a named publication. For example, adobe-glyph-list.
+    }
+  }
+}

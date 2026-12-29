@@ -1,0 +1,15 @@
+enum AdobeDocumentType {
+  definition {
+    Type of Adobe document.
+  }
+  tech-note {
+    definition {
+      Adobe Technical Note.
+    }
+  }
+  publication {
+    definition {
+      Named Adobe publication, such as the PDF Reference.
+    }
+  }
+}

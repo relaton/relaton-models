@@ -1,0 +1,9 @@
+base: relaton
+constrain:
+  BibliographicItem.docidentifier: 1..*
+  BibliographicItem.title: 1..*
+enums:
+  AdobeDocumentType:
+  - publication
+  - tech-note
+profile: adobe/1.0

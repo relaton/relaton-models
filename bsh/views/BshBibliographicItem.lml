@@ -1,0 +1,17 @@
+diagram BshBibliographicItem {
+  title 'BSH Bibliographic Item'
+
+  include ../models/BshBibliographicItem.lml
+  include ../models/BshBibDataExtensionType.lml
+
+  association {
+    owner BibliographicItem
+    member BshBibliographicItem
+    owner_type inheritance
+  }
+  association {
+    owner BshBibliographicItem
+    member BshBibDataExtensionType
+    owner_type direct
+  }
+}

@@ -1,0 +1,30 @@
+class BshBibDataExtensionType {
+  definition {
+    Extension point for bibliographical definitions of BSH documents.
+  }
+  +format: String[0..1] {
+    definition {
+      Physical format of the publication, as given in the BSH catalogue.
+    }
+  }
+  +price: String[0..1] {
+    definition {
+      Catalogue price of the publication, including the currency.
+    }
+  }
+  +completedWith: String[0..1] {
+    definition {
+      Issue of Nachrichten für Seefahrer that the edition is completed with.
+    }
+  }
+  +publisherRef: String[0..1] {
+    definition {
+      BSH organizational unit responsible for the publication.
+    }
+  }
+  +note: String[0..1] {
+    definition {
+      Catalogue note on the edition.
+    }
+  }
+}
