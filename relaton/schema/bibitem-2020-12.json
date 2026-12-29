@@ -89,6 +89,58 @@
       },
       "additionalProperties": false
     },
+    "AdobeBibDataExtensionType": {
+      "type": "object",
+      "title": "AdobeBibDataExtensionType",
+      "properties": {
+        "class": {
+          "type": "string"
+        },
+        "urn": {
+          "type": "string"
+        },
+        "webpage": {
+          "type": "string"
+        },
+        "techNoteNumber": {
+          "type": "string"
+        },
+        "sourceRepoPath": {
+          "type": "string"
+        },
+        "publicationSlug": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "AdobeBibliographicItem": {
+      "type": "object",
+      "title": "AdobeBibliographicItem",
+      "properties": {
+        "class": {
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/AdobeDocumentType"
+        },
+        "ext": {
+          "$ref": "#/$defs/AdobeBibDataExtensionType"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "ext"
+      ]
+    },
+    "AdobeDocumentType": {
+      "enum": [
+        "publication",
+        "tech-note"
+      ],
+      "title": "AdobeDocumentType"
+    },
     "BipmBibliographicDate": {
       "type": "object",
       "title": "BipmBibliographicDate",
@@ -393,6 +445,47 @@
       "additionalProperties": false,
       "required": [
         "name"
+      ]
+    },
+    "BshBibDataExtensionType": {
+      "type": "object",
+      "title": "BshBibDataExtensionType",
+      "properties": {
+        "class": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        },
+        "price": {
+          "type": "string"
+        },
+        "completedWith": {
+          "type": "string"
+        },
+        "publisherRef": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "BshBibliographicItem": {
+      "type": "object",
+      "title": "BshBibliographicItem",
+      "properties": {
+        "class": {
+          "type": "string"
+        },
+        "ext": {
+          "$ref": "#/$defs/BshBibDataExtensionType"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "ext"
       ]
     },
     "BsiBibDataExtensionType": {
@@ -5722,6 +5815,52 @@
       "required": [
         "name"
       ]
+    },
+    "WmoBibDataExtensionType": {
+      "type": "object",
+      "title": "WmoBibDataExtensionType",
+      "properties": {
+        "class": {
+          "type": "string"
+        },
+        "urn": {
+          "type": "string"
+        },
+        "webpage": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "WmoBibliographicItem": {
+      "type": "object",
+      "title": "WmoBibliographicItem",
+      "properties": {
+        "class": {
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/WmoDocumentType"
+        },
+        "ext": {
+          "$ref": "#/$defs/WmoBibDataExtensionType"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "ext"
+      ]
+    },
+    "WmoDocumentType": {
+      "enum": [
+        "report",
+        "specification",
+        "technical-document",
+        "technical-regulations",
+        "technical-report"
+      ],
+      "title": "WmoDocumentType"
     },
     "BibData": {
       "type": "object",

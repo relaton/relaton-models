@@ -24,7 +24,7 @@ One module per directory, uniform internal layout everywhere:
 | `relaton/` | Shared RelBib base models (BibliographicItem, Citation, Contributor, ...) |
 | `basicdoc/` | Git submodule of metanorma/basicdoc-models (Basicdoc types: Image, BasicElement, BasicBlock) |
 | `citation/` | Citation scheme/style/index/style models (CitationScheme, CitationStyle, BibliographicIndex, BibliographicStyle) |
-| `<flavour>/` (29) | Each former `relaton-model-<flavour>` repository: models, views, images, grammar overlay |
+| `<flavour>/` (32) | One SDO flavour each: models, views, images, grammar overlay |
 | `profiles/` | Declarative flavour profiles (narrowing-only, YAML) |
 | `examples/` | Twin XML/YAML fixtures + real Relaton instances |
 | `mapping/` | CSL-to-Relaton subset mapping |
@@ -45,7 +45,7 @@ bundle exec rake render             # regenerate all */images/*.png from */views
 bundle exec rake <module>           # render one module
 bundle exec rake verify             # PNG magic bytes
 bundle exec rake lint               # semantic LML lint
-bundle exec rake parity             # LML/RNC parity + vocabulary parity (19 vocabularies)
+bundle exec rake parity             # LML/RNC parity + vocabulary parity (20 vocabularies)
 bundle exec rake profiles           # flavour profiles (narrowing-only)
 bundle exec rake fixtures           # XML/YAML/schema/CSL fixtures
 bundle exec rake schema             # regenerate JSON Schema from LML
@@ -62,7 +62,7 @@ bundle exec rake site               # build atlas into _site/
 
 ## Flavour profiles
 
-`profiles/*.yaml` declaratively narrow the RelBib base per flavour: excluded constructs, constrained cardinalities, enum subsets. Profiles may only narrow — widening is rejected by `rake profiles`. All 29 flavours have profiles.
+`profiles/*.yaml` declaratively narrow the RelBib base per flavour: excluded constructs, constrained cardinalities, enum subsets. Profiles may only narrow — widening is rejected by `rake profiles`. All 32 flavours have profiles.
 
 ## Citation models (TODO 07)
 

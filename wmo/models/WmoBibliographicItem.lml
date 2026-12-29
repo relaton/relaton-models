@@ -1,0 +1,7 @@
+class WmoBibliographicItem {
+  definition {
+    Bibliographic description of a WMO document.
+  }
+  +type: WmoDocumentType
+  +ext: WmoBibDataExtensionType
+}

@@ -1,0 +1,15 @@
+include "biblio-standoc.rnc" {
+
+DocumentType =
+  "technical-regulations" | "technical-document" | "technical-report" | "report" | "specification"
+
+}
+
+BibDataExtensionType &=
+  ## URN that identifies the WMO document.
+  urn?,
+  ## Canonical web location of the document.
+  webpage?
+
+urn = element urn { text }
+webpage = element webpage { text }

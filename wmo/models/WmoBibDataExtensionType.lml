@@ -1,0 +1,15 @@
+class WmoBibDataExtensionType {
+  definition {
+    Extension point for bibliographical definitions of WMO documents.
+  }
+  +urn: String[0..1] {
+    definition {
+      URN that identifies the WMO document.
+    }
+  }
+  +webpage: String[0..1] {
+    definition {
+      Canonical web location of the document.
+    }
+  }
+}

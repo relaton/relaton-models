@@ -1,0 +1,23 @@
+diagram AdobeBibliographicItem {
+  title 'Adobe Bibliographic Item'
+
+  include ../models/AdobeBibliographicItem.lml
+  include ../models/AdobeDocumentType.lml
+  include ../models/AdobeBibDataExtensionType.lml
+
+  association {
+    owner BibliographicItem
+    member AdobeBibliographicItem
+    owner_type inheritance
+  }
+  association {
+    owner AdobeBibliographicItem
+    member AdobeDocumentType
+    owner_type direct
+  }
+  association {
+    owner AdobeBibliographicItem
+    member AdobeBibDataExtensionType
+    owner_type direct
+  }
+}

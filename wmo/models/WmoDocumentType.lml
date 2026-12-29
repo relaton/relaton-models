@@ -1,0 +1,30 @@
+enum WmoDocumentType {
+  definition {
+    Type of WMO document.
+  }
+  technical-regulations {
+    definition {
+      WMO Technical Regulations.
+    }
+  }
+  technical-document {
+    definition {
+      WMO Technical Document (WMO/TD).
+    }
+  }
+  technical-report {
+    definition {
+      Technical report of a WMO programme or commission.
+    }
+  }
+  report {
+    definition {
+      Report that is not a technical report.
+    }
+  }
+  specification {
+    definition {
+      Product specification published by WMO.
+    }
+  }
+}

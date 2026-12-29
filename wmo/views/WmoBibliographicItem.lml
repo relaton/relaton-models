@@ -1,0 +1,23 @@
+diagram WmoBibliographicItem {
+  title 'WMO Bibliographic Item'
+
+  include ../models/WmoBibliographicItem.lml
+  include ../models/WmoDocumentType.lml
+  include ../models/WmoBibDataExtensionType.lml
+
+  association {
+    owner BibliographicItem
+    member WmoBibliographicItem
+    owner_type inheritance
+  }
+  association {
+    owner WmoBibliographicItem
+    member WmoDocumentType
+    owner_type direct
+  }
+  association {
+    owner WmoBibliographicItem
+    member WmoBibDataExtensionType
+    owner_type direct
+  }
+}

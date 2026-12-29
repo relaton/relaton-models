@@ -57,7 +57,7 @@ This repository is the machine model for ISO 690, organized as:
 
 * `relaton/` — shared RelBib base (BibliographicItem, Citation, Contributor)
 * `citation/` — citation scheme/style/index/style models (as data, not code)
-* `<flavour>/` — 29 SDO overlays (ISO, IEC, ITU, BSI, ...) with LML models + RNC grammars
+* `<flavour>/` — 32 SDO overlays (ISO, IEC, ITU, BSI, ...) with LML models + RNC grammars
 * `profiles/` — declarative flavour profiles (narrowing-only)
 * `examples/` — twin XML/YAML fixtures + real Relaton instances
 * `mapping/` — CSL-to-Relaton subset mapping (CSL is a lower-level subset)

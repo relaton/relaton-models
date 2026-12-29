@@ -187,7 +187,7 @@ module RelatonSite
                         depth: 0)
     write_page(OUT.join("index.html"), index_html,
                title: "Relaton Models — card catalog",
-               description: "Card catalog of the Relaton bibliographic information model (ISO 690): RelBib base and 29 SDO flavour diagrams, rendered from LutaML.",
+               description: "Card catalog of the Relaton bibliographic information model (ISO 690): RelBib base and 32 SDO flavour diagrams, rendered from LutaML.",
                index_page: true, depth: 0)
 
     plates.each_with_index do |plate, i|
