@@ -17,7 +17,7 @@ jobs:
           submodules: recursive
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.4"
+          ruby-version: "4.1"
       - name: The canonical packs byte-match the engine's ports
         run: ruby tools/pack_drift_check.rb
       - name: The committed schema matches the generator
